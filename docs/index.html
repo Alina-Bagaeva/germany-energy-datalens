@@ -213,7 +213,7 @@ a.pill:hover {
 }
 
 .progress-bar {
-    width: 7.7%;
+    width: 11.5%;
     height: 100%;
     border-radius: inherit;
     background: linear-gradient(90deg, #2a9d8f, #f2b44b);
@@ -972,15 +972,15 @@ th {
             </div>
             <aside class="progress-card" aria-label="Прогресс выполнения плана">
                 <div class="progress-top">
-                    <strong><span data-progress-done>2</span> из <span data-progress-total>26</span></strong>
+                    <strong><span data-progress-done>3</span> из <span data-progress-total>26</span></strong>
                     <span>шагов выполнено</span>
                 </div>
-                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="26" aria-valuenow="2" aria-label="Выполнение плана">
-                    <div class="progress-bar" data-progress-bar style="width: 7.7%"></div>
+                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="26" aria-valuenow="3" aria-label="Выполнение плана">
+                    <div class="progress-bar" data-progress-bar style="width: 11.5%"></div>
                 </div>
                 <p class="next-step">
                     Следующий шаг:
-                    <a data-next-step href="#step-0-3">0.3 — GitHub-репозиторий и структура</a>
+                    <a data-next-step href="#step-0-4">0.4 — Доступ к DataLens и инструменты</a>
                 </p>
             </aside>
         </div>
@@ -1017,12 +1017,12 @@ th {
                 <article class="toc-block">
                     <a class="toc-stage-link" href="#stage-0">
                         <span><span class="toc-num">0</span> Подготовка</span>
-                        <span class="toc-count" data-stage="0">2 / 4</span>
+                        <span class="toc-count" data-stage="0">3 / 4</span>
                     </a>
                     <ul class="toc-list">
                         <li><a class="toc-step-link" href="#step-0-1"><span class="toc-step-num">0.1</span><i class="toc-dot done"></i><span>Аудит исходников</span></a></li>
                         <li><a class="toc-step-link" href="#step-0-2"><span class="toc-step-num">0.2</span><i class="toc-dot done"></i><span>Цель, границы и критерии готовности</span></a></li>
-                        <li><a class="toc-step-link" href="#step-0-3"><span class="toc-step-num">0.3</span><i class="toc-dot pending"></i><span>GitHub-репозиторий и структура</span></a></li>
+                        <li><a class="toc-step-link" href="#step-0-3"><span class="toc-step-num">0.3</span><i class="toc-dot done"></i><span>GitHub-репозиторий и структура</span></a></li>
                         <li><a class="toc-step-link" href="#step-0-4"><span class="toc-step-num">0.4</span><i class="toc-dot pending"></i><span>Доступ к DataLens и инструменты</span></a></li>
                     </ul>
                 </article>
@@ -1111,7 +1111,7 @@ th {
                     <span class="stage-title">Подготовка</span>
                     <span class="stage-subtitle">Исходники, GitHub-репозиторий, доступы и рабочее окружение</span>
                 </span>
-                <span class="stage-progress" data-stage-progress>2 / 4</span>
+                <span class="stage-progress" data-stage-progress>3 / 4</span>
             </summary>
             <div class="stage-body">
                 <p class="stage-goal"><strong>Цель этапа:</strong> договориться, что считаем результатом, и подготовить два независимых контура — GitHub для кода и DataLens для визуализации.</p>
@@ -1160,11 +1160,11 @@ th {
                     </div>
                 </details>
 
-                <details class="step" id="step-0-3" data-status="pending">
+                <details class="step" id="step-0-3" data-status="done">
                     <summary>
                         <span class="step-num">0.3</span>
                         <span class="step-title">GitHub-репозиторий и структура</span>
-                        <span class="badge pending">ожидает</span>
+                        <span class="badge done">готово</span>
                     </summary>
                     <div class="step-body">
                         <p class="step-lead">GitHub — источник правды для данных и кода. DataLens не будет читать код из репозитория автоматически: его туда отправляет наш Python-скрипт. Но именно в GitHub удобно хранить версии и объяснять, что происходит.</p>
@@ -1211,8 +1211,9 @@ DATALENS_IAM_TOKEN=</code></pre>
                         <pre><code>git add .
 git commit -m "chore: project skeleton"
 git push -u origin main</code></pre>
-                        <div class="callout warn"><strong>Безопасность:</strong> IAM-токен DataLens, GitHub-токен и пароли никогда не коммитятся. <code>.env</code> должен быть в <code>.gitignore</code>. Если используете GitHub CLI, авторизуйтесь через <code>gh auth login</code>; если нет — обычный HTTPS-доступ с credential helper или GitHub Desktop.</div>
+                        <div class="callout warn"><strong>Безопасность:</strong> IAM-токен DataLens, GitHub-токен и пароли никогда не коммитятся. <code>.env</code> должен быть в <code>.gitignore</code>. Если используете GitHub CLI, авторизуйтесь через <code>gh auth login</code>; если нет — HTTPS-доступ с credential helper, GitHub Desktop или SSH-ключ (<code>git remote set-url origin git@github.com:Alina-Bagaeva/germany-energy-datalens.git</code>).</div>
                         <div class="checkpoint"><strong>Проверка:</strong> репозиторий открывается по адресу <code>https://github.com/Alina-Bagaeva/germany-energy-datalens</code>, в нём есть структура папок, <code>git status</code> чистый, секретов в истории нет.</div>
+                        <div class="callout"><strong>Выполнено 24.12.2026:</strong> репозиторий создан; в <code>main</code> отправлен первый коммит <code>6a1310b</code>. В репозитории: <code>README.md</code>, <code>.gitignore</code>, <code>.env.example</code>, <code>config/ids.json</code>, <code>docs/index.html</code> и заглушки <code>.gitkeep</code> для пустых директорий. Push выполнен через SSH-ключ.</div>
                     </div>
                 </details>
 
