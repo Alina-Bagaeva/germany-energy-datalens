@@ -1,0 +1,2422 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>План: дашборд «Энергетика Германии» в DataLens</title>
+<meta name="description" content="Учебный план: GitHub → CSV → датасет DataLens → Editor-чарты → дашборд по энергетике Германии.">
+<style>
+:root {
+    --navy: #0b2545;
+    --navy-700: #163a5c;
+    --navy-900: #071b31;
+    --teal: #1b7f79;
+    --teal-2: #2a9d8f;
+    --amber: #d98e04;
+    --ink: #1f2933;
+    --muted: #5c6773;
+    --bg: #f4f7fa;
+    --card: #ffffff;
+    --line: #dce4eb;
+    --line-strong: #c6d2dd;
+    --done: #1f7a5c;
+    --done-bg: #e6f4ed;
+    --pending: #6b7785;
+    --pending-bg: #eef2f6;
+    --next: #9a5b00;
+    --next-bg: #fff2d8;
+    --radius: 18px;
+    --shadow: 0 18px 50px rgba(11, 37, 69, 0.08);
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 18px;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    color: var(--ink);
+    background:
+        radial-gradient(circle at 92% 0, rgba(27, 127, 121, 0.09), transparent 30rem),
+        linear-gradient(180deg, #edf3f7 0, var(--bg) 30rem);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: var(--teal);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    color: var(--navy);
+}
+
+.wrap {
+    width: min(1120px, calc(100% - 40px));
+    margin: 0 auto;
+}
+
+.skip-link {
+    position: absolute;
+    left: 16px;
+    top: -80px;
+    z-index: 100;
+    padding: 10px 14px;
+    border-radius: 10px;
+    color: #fff;
+    background: var(--navy);
+}
+
+.skip-link:focus {
+    top: 16px;
+}
+
+/* Hero */
+.hero {
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    padding: 58px 0 44px;
+    background:
+        radial-gradient(circle at 85% 8%, rgba(42, 157, 143, 0.35), transparent 26rem),
+        radial-gradient(circle at 4% 96%, rgba(217, 142, 4, 0.18), transparent 24rem),
+        linear-gradient(135deg, #071b31 0%, #0b2545 48%, #10504b 100%);
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.18;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: linear-gradient(135deg, #000 0%, transparent 68%);
+}
+
+.hero .wrap {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.65fr);
+    gap: 34px;
+    align-items: end;
+}
+
+.eyebrow {
+    margin: 0 0 12px;
+    color: rgba(255, 255, 255, 0.66);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    margin: 0;
+    max-width: 760px;
+    font-size: clamp(2.1rem, 5vw, 4rem);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+}
+
+.hero h1 span {
+    display: block;
+    color: #b9e4dd;
+    font-weight: 400;
+}
+
+.lead {
+    max-width: 64ch;
+    margin: 20px 0 0;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 1.04rem;
+}
+
+.hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 24px;
+}
+
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 34px;
+    padding: 6px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    color: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.07);
+    font-size: 0.82rem;
+    text-decoration: none;
+}
+
+a.pill:hover {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.progress-card {
+    padding: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.18);
+    backdrop-filter: blur(9px);
+}
+
+.progress-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 12px;
+}
+
+.progress-top strong {
+    font-size: 1.65rem;
+    line-height: 1;
+}
+
+.progress-top span {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.8rem;
+    text-align: right;
+}
+
+.progress-track {
+    height: 9px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.progress-bar {
+    width: 7.7%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #2a9d8f, #f2b44b);
+    transition: width 0.35s ease;
+}
+
+.next-step {
+    margin: 14px 0 0;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.85rem;
+}
+
+.next-step a {
+    color: #fff;
+    font-weight: 600;
+}
+
+/* Sections */
+main {
+    padding: 26px 0 56px;
+}
+
+.section {
+    margin-top: 30px;
+}
+
+.section-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.section-heading h2 {
+    margin: 0;
+    color: var(--navy);
+    font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+.section-heading p {
+    max-width: 62ch;
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 0.93rem;
+}
+
+.chain-card {
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, 0.82);
+    box-shadow: var(--shadow);
+}
+
+.chain-title {
+    margin: 0 0 14px;
+    color: var(--navy);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.flow {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.flow li {
+    position: relative;
+    padding: 13px 13px 13px 16px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #f8fbfd;
+}
+
+.flow li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 13px;
+    bottom: 13px;
+    width: 3px;
+    border-radius: 0 4px 4px 0;
+    background: var(--teal);
+}
+
+.flow li:not(:last-child)::after {
+    content: "→";
+    position: absolute;
+    right: -16px;
+    top: 50%;
+    color: var(--line-strong);
+    font-weight: 700;
+    transform: translateY(-50%);
+}
+
+.flow b {
+    display: block;
+    color: var(--navy);
+    font-size: 0.88rem;
+    line-height: 1.3;
+}
+
+.flow small {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 0.74rem;
+    line-height: 1.35;
+}
+
+/* TOC */
+.toc-card {
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--card);
+    box-shadow: var(--shadow);
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    color: var(--muted);
+    font-size: 0.82rem;
+}
+
+.legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.toc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.toc-block {
+    padding: 17px 18px 18px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: linear-gradient(180deg, #ffffff 0%, #fbfdfe 100%);
+}
+
+.toc-stage-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    color: var(--navy);
+    font-size: 1rem;
+    font-weight: 750;
+    line-height: 1.3;
+    text-decoration: none;
+}
+
+.toc-stage-link:hover {
+    color: var(--teal);
+}
+
+.toc-num {
+    display: inline-grid;
+    width: 27px;
+    height: 27px;
+    place-items: center;
+    margin-right: 8px;
+    border-radius: 9px;
+    color: #fff;
+    background: var(--navy);
+    font-size: 0.78rem;
+    vertical-align: 1px;
+}
+
+.toc-count {
+    flex: 0 0 auto;
+    color: var(--muted);
+    font-size: 0.73rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.toc-list {
+    display: grid;
+    gap: 8px;
+    margin: 13px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.toc-step-link {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    color: var(--ink);
+    font-size: 0.88rem;
+    line-height: 1.38;
+    text-decoration: none;
+}
+
+.toc-step-link:hover {
+    color: var(--teal);
+    text-decoration: underline;
+}
+
+.toc-step-num {
+    flex: 0 0 29px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.74rem;
+}
+
+.toc-dot {
+    flex: 0 0 7px;
+    width: 7px;
+    height: 7px;
+    margin-top: 6px;
+    border-radius: 50%;
+    background: #c5ced7;
+}
+
+.toc-dot.done {
+    background: var(--done);
+}
+
+.toc-dot.next {
+    background: var(--amber);
+    box-shadow: 0 0 0 3px rgba(217, 142, 4, 0.15);
+}
+
+.toc-dot.pending {
+    background: #c5ced7;
+}
+
+/* Instructions */
+.instructions {
+    margin-top: 34px;
+}
+
+.stage {
+    margin: 0 0 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--card);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    scroll-margin-top: 18px;
+}
+
+.stage > summary {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 22px;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+}
+
+.stage > summary::-webkit-details-marker,
+.step > summary::-webkit-details-marker {
+    display: none;
+}
+
+.stage > summary::after,
+.step > summary::after {
+    content: "+";
+    flex: 0 0 auto;
+    color: var(--muted);
+    font-size: 1.4rem;
+    font-weight: 300;
+    line-height: 1;
+    transition: transform 0.2s ease;
+}
+
+.stage[open] > summary::after,
+.step[open] > summary::after {
+    content: "−";
+}
+
+.stage > summary:hover {
+    background: #fbfdfe;
+}
+
+.stage[open] > summary {
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(180deg, #ffffff, #fbfdfe);
+}
+
+.stage-num {
+    display: grid;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    border-radius: 14px;
+    color: #fff;
+    background: linear-gradient(145deg, var(--navy), #17505a);
+    font-size: 1.05rem;
+    font-weight: 750;
+}
+
+.stage-main {
+    display: grid;
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 2px;
+}
+
+.stage-title {
+    color: var(--navy);
+    font-size: 1.12rem;
+    font-weight: 750;
+    line-height: 1.25;
+}
+
+.stage-subtitle {
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.35;
+}
+
+.stage-progress {
+    flex: 0 0 auto;
+    padding: 4px 9px;
+    border-radius: 999px;
+    color: var(--pending);
+    background: var(--pending-bg);
+    font-size: 0.73rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.stage-body {
+    padding: 20px 22px 24px;
+}
+
+.stage-goal {
+    margin: 0 0 16px;
+    padding: 13px 15px;
+    border-left: 4px solid var(--teal);
+    border-radius: 0 12px 12px 0;
+    color: var(--navy-700);
+    background: #eef7f6;
+    font-size: 0.92rem;
+}
+
+.step {
+    margin: 12px 0;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    background: #fcfdfe;
+    scroll-margin-top: 18px;
+}
+
+.step > summary {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 14px 15px;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+}
+
+.step > summary:hover {
+    background: #f8fbfd;
+}
+
+.step[open] > summary {
+    border-bottom: 1px dashed var(--line);
+}
+
+.step-num {
+    flex: 0 0 33px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.77rem;
+}
+
+.step-title {
+    flex: 1 1 auto;
+    color: var(--navy);
+    font-size: 0.93rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.badge {
+    flex: 0 0 auto;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 750;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.badge.done {
+    color: var(--done);
+    background: var(--done-bg);
+}
+
+.badge.next {
+    color: var(--next);
+    background: var(--next-bg);
+}
+
+.badge.pending {
+    color: var(--pending);
+    background: var(--pending-bg);
+}
+
+.step.is-next {
+    border-color: rgba(217, 142, 4, 0.42);
+    background: linear-gradient(180deg, #fffdf8 0%, #fcfdff 100%);
+}
+
+.step-body {
+    padding: 17px 18px 19px;
+}
+
+.step-lead {
+    margin: 0 0 10px;
+    color: var(--ink);
+}
+
+.step-body h4 {
+    margin: 18px 0 7px;
+    color: var(--navy-700);
+    font-size: 0.77rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.step-body p {
+    margin: 9px 0;
+}
+
+.step-body ul,
+.step-body ol {
+    margin: 9px 0;
+    padding-left: 22px;
+}
+
+.step-body li + li {
+    margin-top: 5px;
+}
+
+.step-body code {
+    padding: 0.1em 0.36em;
+    border-radius: 0.35em;
+    color: #173f5d;
+    background: #edf4f8;
+    font-family: var(--mono);
+    font-size: 0.87em;
+    overflow-wrap: anywhere;
+}
+
+pre {
+    margin: 13px 0;
+    padding: 15px 16px;
+    overflow-x: auto;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 13px;
+    color: #e9f2f8;
+    background: #0d2137;
+    font-size: 0.82rem;
+    line-height: 1.55;
+    tab-size: 4;
+}
+
+pre code {
+    padding: 0;
+    color: inherit;
+    background: transparent;
+    font-family: var(--mono);
+    font-size: inherit;
+    overflow-wrap: normal;
+}
+
+.callout {
+    margin: 13px 0;
+    padding: 12px 14px;
+    border-left: 4px solid var(--teal);
+    border-radius: 0 12px 12px 0;
+    color: var(--navy-700);
+    background: #edf7f5;
+    font-size: 0.88rem;
+}
+
+.callout.warn {
+    border-left-color: var(--amber);
+    background: #fff8e9;
+}
+
+.callout strong {
+    color: var(--navy);
+}
+
+.checkpoint {
+    margin-top: 16px;
+    padding: 11px 14px;
+    border: 1px dashed var(--line-strong);
+    border-radius: 12px;
+    color: var(--navy-700);
+    background: #f8fbfd;
+    font-size: 0.86rem;
+}
+
+.checkpoint strong {
+    color: var(--navy);
+}
+
+.table-wrap {
+    margin: 14px 0;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+}
+
+th,
+td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+}
+
+tr:last-child td {
+    border-bottom: 0;
+}
+
+th {
+    color: var(--navy);
+    background: #f0f6fa;
+    font-size: 0.78rem;
+    letter-spacing: 0.02em;
+}
+
+.to-top {
+    display: inline-block;
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 0.78rem;
+    text-decoration: none;
+}
+
+.to-top:hover {
+    color: var(--teal);
+}
+
+.is-flash {
+    outline: 3px solid rgba(217, 142, 4, 0.42);
+    outline-offset: 3px;
+}
+
+/* References and footer */
+.references {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.reference {
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--navy-700);
+    font-size: 0.82rem;
+    line-height: 1.4;
+    text-decoration: none;
+}
+
+.reference:hover {
+    border-color: var(--teal);
+    background: #f5fbfa;
+}
+
+.reference strong {
+    display: block;
+    color: var(--navy);
+    font-size: 0.8rem;
+}
+
+.reference span {
+    color: var(--muted);
+    font-size: 0.75rem;
+}
+
+.footer {
+    padding: 26px 0 40px;
+    color: var(--muted);
+    font-size: 0.78rem;
+}
+
+.footer-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 14px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+}
+
+.footer a {
+    color: var(--muted);
+}
+
+.note {
+    color: var(--muted);
+    font-size: 0.84rem;
+}
+
+@media (max-width: 920px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        align-items: start;
+    }
+
+    .progress-card {
+        max-width: 520px;
+    }
+
+    .flow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .flow li:not(:last-child)::after {
+        display: none;
+    }
+
+    .toc-grid,
+    .references {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 620px) {
+    .wrap {
+        width: min(100% - 24px, 1120px);
+    }
+
+    .hero {
+        padding: 38px 0 28px;
+    }
+
+    .hero h1 {
+        font-size: 2.15rem;
+    }
+
+    .flow {
+        grid-template-columns: 1fr;
+    }
+
+    .stage > summary {
+        align-items: flex-start;
+        padding: 16px;
+    }
+
+    .stage-num {
+        flex-basis: 38px;
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+    }
+
+    .stage-progress {
+        display: none;
+    }
+
+    .stage-body {
+        padding: 15px 14px 18px;
+    }
+
+    .step > summary {
+        align-items: flex-start;
+        padding: 12px;
+    }
+
+    .badge {
+        display: none;
+    }
+
+    .toc-card,
+    .chain-card {
+        padding: 15px;
+    }
+
+    .toc-count {
+        display: none;
+    }
+}
+
+@media print {
+    body {
+        background: #fff;
+    }
+
+    .hero {
+        color: #000;
+        background: #fff;
+    }
+
+    .progress-card,
+    .toc-card,
+    .chain-card {
+        box-shadow: none;
+    }
+
+    .hero .pill {
+        color: #000;
+        border-color: #ccc;
+    }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#toc">К оглавлению</a>
+
+<header class="hero">
+    <div class="wrap">
+        <div class="hero-grid">
+            <div>
+                <p class="eyebrow">Учебный проект · GitHub × DataLens</p>
+                <h1>Дашборд «Энергетика Германии» <span>план сборки в DataLens</span></h1>
+                <p class="lead">
+                    От CSV и GitHub-репозитория до датасета, Editor-чартов и дашборда.
+                    В оглавлении — только названия шагов; по клику открывается подробная инструкция.
+                </p>
+                <div class="hero-meta">
+                    <a class="pill" href="https://github.com/Alina-Bagaeva" target="_blank" rel="noreferrer">GitHub: Alina-Bagaeva</a>
+                    <span class="pill">Данные: срез 21.12.2026</span>
+                    <span class="pill">Обновлено: 24.12.2026</span>
+                </div>
+            </div>
+            <aside class="progress-card" aria-label="Прогресс выполнения плана">
+                <div class="progress-top">
+                    <strong><span data-progress-done>2</span> из <span data-progress-total>26</span></strong>
+                    <span>шагов выполнено</span>
+                </div>
+                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="26" aria-valuenow="2" aria-label="Выполнение плана">
+                    <div class="progress-bar" data-progress-bar style="width: 7.7%"></div>
+                </div>
+                <p class="next-step">
+                    Следующий шаг:
+                    <a data-next-step href="#step-0-3">0.3 — GitHub-репозиторий и структура</a>
+                </p>
+            </aside>
+        </div>
+    </div>
+</header>
+
+<main class="wrap">
+    <section class="chain-card" aria-label="Схема процесса">
+        <p class="chain-title">Схема процесса</p>
+        <ol class="flow">
+            <li><b>GitHub</b><small>CSV, JS-коды, скрипты и этот план</small></li>
+            <li><b>Workbook</b><small>контейнер проекта в DataLens</small></li>
+            <li><b>Dataset</b><small>поля и типы данных</small></li>
+            <li><b>Editor chart</b><small>код вкладок Sources / Prepare</small></li>
+            <li><b>Dashboard</b><small>вкладки, сетка, тексты, чарты</small></li>
+        </ol>
+    </section>
+
+    <section class="section" id="toc" aria-labelledby="toc-title">
+        <div class="section-heading">
+            <div>
+                <h2 id="toc-title">Оглавление</h2>
+                <p>Кликните по крупному пункту или подпункту — страница откроет соответствующую инструкцию.</p>
+            </div>
+            <div class="legend" aria-label="Обозначения статусов">
+                <span><i class="toc-dot done"></i>готово</span>
+                <span><i class="toc-dot next"></i>следующий шаг</span>
+                <span><i class="toc-dot pending"></i>ожидает</span>
+            </div>
+        </div>
+
+        <div class="toc-card">
+            <div class="toc-grid">
+                <article class="toc-block">
+                    <a class="toc-stage-link" href="#stage-0">
+                        <span><span class="toc-num">0</span> Подготовка</span>
+                        <span class="toc-count" data-stage="0">2 / 4</span>
+                    </a>
+                    <ul class="toc-list">
+                        <li><a class="toc-step-link" href="#step-0-1"><span class="toc-step-num">0.1</span><i class="toc-dot done"></i><span>Аудит исходников</span></a></li>
+                        <li><a class="toc-step-link" href="#step-0-2"><span class="toc-step-num">0.2</span><i class="toc-dot done"></i><span>Цель, границы и критерии готовности</span></a></li>
+                        <li><a class="toc-step-link" href="#step-0-3"><span class="toc-step-num">0.3</span><i class="toc-dot pending"></i><span>GitHub-репозиторий и структура</span></a></li>
+                        <li><a class="toc-step-link" href="#step-0-4"><span class="toc-step-num">0.4</span><i class="toc-dot pending"></i><span>Доступ к DataLens и инструменты</span></a></li>
+                    </ul>
+                </article>
+
+                <article class="toc-block">
+                    <a class="toc-stage-link" href="#stage-1">
+                        <span><span class="toc-num">1</span> Воркбук, подключение, датасет</span>
+                        <span class="toc-count" data-stage="1">0 / 5</span>
+                    </a>
+                    <ul class="toc-list">
+                        <li><a class="toc-step-link" href="#step-1-1"><span class="toc-step-num">1.1</span><i class="toc-dot pending"></i><span>Экспорт данных в tidy CSV</span></a></li>
+                        <li><a class="toc-step-link" href="#step-1-2"><span class="toc-step-num">1.2</span><i class="toc-dot pending"></i><span>Создать воркбук</span></a></li>
+                        <li><a class="toc-step-link" href="#step-1-3"><span class="toc-step-num">1.3</span><i class="toc-dot pending"></i><span>Файловое подключение и загрузка CSV</span></a></li>
+                        <li><a class="toc-step-link" href="#step-1-4"><span class="toc-step-num">1.4</span><i class="toc-dot pending"></i><span>Создать датасет и проверить поля</span></a></li>
+                        <li><a class="toc-step-link" href="#step-1-5"><span class="toc-step-num">1.5</span><i class="toc-dot pending"></i><span>Зафиксировать ID и конфигурацию</span></a></li>
+                    </ul>
+                </article>
+
+                <article class="toc-block">
+                    <a class="toc-stage-link" href="#stage-2">
+                        <span><span class="toc-num">2</span> Код Editor-чартов</span>
+                        <span class="toc-count" data-stage="2">0 / 5</span>
+                    </a>
+                    <ul class="toc-list">
+                        <li><a class="toc-step-link" href="#step-2-1"><span class="toc-step-num">2.1</span><i class="toc-dot pending"></i><span>Как устроен Editor-чарт</span></a></li>
+                        <li><a class="toc-step-link" href="#step-2-2"><span class="toc-step-num">2.2</span><i class="toc-dot pending"></i><span>Контракт данных и шаблон кода</span></a></li>
+                        <li><a class="toc-step-link" href="#step-2-3"><span class="toc-step-num">2.3</span><i class="toc-dot pending"></i><span>Чарт 1: структура генерации</span></a></li>
+                        <li><a class="toc-step-link" href="#step-2-4"><span class="toc-step-num">2.4</span><i class="toc-dot pending"></i><span>Остальные сюжеты: мощность, цены, климат, спрос</span></a></li>
+                        <li><a class="toc-step-link" href="#step-2-5"><span class="toc-step-num">2.5</span><i class="toc-dot pending"></i><span>Локальная проверка и стиль</span></a></li>
+                    </ul>
+                </article>
+
+                <article class="toc-block">
+                    <a class="toc-stage-link" href="#stage-3">
+                        <span><span class="toc-num">3</span> Загрузка кодов в воркбук</span>
+                        <span class="toc-count" data-stage="3">0 / 4</span>
+                    </a>
+                    <ul class="toc-list">
+                        <li><a class="toc-step-link" href="#step-3-1"><span class="toc-step-num">3.1</span><i class="toc-dot pending"></i><span>Скрипт синхронизации кода</span></a></li>
+                        <li><a class="toc-step-link" href="#step-3-2"><span class="toc-step-num">3.2</span><i class="toc-dot pending"></i><span>Первый чарт через API</span></a></li>
+                        <li><a class="toc-step-link" href="#step-3-3"><span class="toc-step-num">3.3</span><i class="toc-dot pending"></i><span>Остальные чарты и их ID</span></a></li>
+                        <li><a class="toc-step-link" href="#step-3-4"><span class="toc-step-num">3.4</span><i class="toc-dot pending"></i><span>Обновление кода и версии</span></a></li>
+                    </ul>
+                </article>
+
+                <article class="toc-block">
+                    <a class="toc-stage-link" href="#stage-4">
+                        <span><span class="toc-num">4</span> Дашборд</span>
+                        <span class="toc-count" data-stage="4">0 / 4</span>
+                    </a>
+                    <ul class="toc-list">
+                        <li><a class="toc-step-link" href="#step-4-1"><span class="toc-step-num">4.1</span><i class="toc-dot pending"></i><span>Архитектура дашборда и вкладки</span></a></li>
+                        <li><a class="toc-step-link" href="#step-4-2"><span class="toc-step-num">4.2</span><i class="toc-dot pending"></i><span>Сборка вкладок в коде</span></a></li>
+                        <li><a class="toc-step-link" href="#step-4-3"><span class="toc-step-num">4.3</span><i class="toc-dot pending"></i><span>Создать дашборд в DataLens</span></a></li>
+                        <li><a class="toc-step-link" href="#step-4-4"><span class="toc-step-num">4.4</span><i class="toc-dot pending"></i><span>Проверка компоновки и валидация</span></a></li>
+                    </ul>
+                </article>
+
+                <article class="toc-block">
+                    <a class="toc-stage-link" href="#stage-5">
+                        <span><span class="toc-num">5</span> Проверка и публикация</span>
+                        <span class="toc-count" data-stage="5">0 / 4</span>
+                    </a>
+                    <ul class="toc-list">
+                        <li><a class="toc-step-link" href="#step-5-1"><span class="toc-step-num">5.1</span><i class="toc-dot pending"></i><span>Проверка в интерфейсе и скриншоты</span></a></li>
+                        <li><a class="toc-step-link" href="#step-5-2"><span class="toc-step-num">5.2</span><i class="toc-dot pending"></i><span>Публикация и доступ</span></a></li>
+                        <li><a class="toc-step-link" href="#step-5-3"><span class="toc-step-num">5.3</span><i class="toc-dot pending"></i><span>README, конспект и GitHub Pages</span></a></li>
+                        <li><a class="toc-step-link" href="#step-5-4"><span class="toc-step-num">5.4</span><i class="toc-dot pending"></i><span>Итоговая приёмка</span></a></li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section instructions" id="instructions" aria-labelledby="instructions-title">
+        <div class="section-heading">
+            <div>
+                <h2 id="instructions-title">Инструкции</h2>
+                <p>Нажмите на этап, затем на подпункт. Каждый шаг содержит действия, проверку и ожидаемый результат.</p>
+            </div>
+        </div>
+        <details class="stage" id="stage-0" data-stage="0">
+            <summary>
+                <span class="stage-num">0</span>
+                <span class="stage-main">
+                    <span class="stage-title">Подготовка</span>
+                    <span class="stage-subtitle">Исходники, GitHub-репозиторий, доступы и рабочее окружение</span>
+                </span>
+                <span class="stage-progress" data-stage-progress>2 / 4</span>
+            </summary>
+            <div class="stage-body">
+                <p class="stage-goal"><strong>Цель этапа:</strong> договориться, что считаем результатом, и подготовить два независимых контура — GitHub для кода и DataLens для визуализации.</p>
+
+                <details class="step" id="step-0-1" data-status="done">
+                    <summary>
+                        <span class="step-num">0.1</span>
+                        <span class="step-title">Аудит исходников</span>
+                        <span class="badge done">готово</span>
+                    </summary>
+                    <div class="step-body">
+                        <p class="step-lead">В проекте уже собраны данные, аналитическая справка и пять графиков. Повторно искать цифры не нужно — нужно понять, что именно переносим в DataLens.</p>
+                        <ul>
+                            <li><code>Энергетика_Германии_2026_данные.xlsx</code> — табличное приложение к справке.</li>
+                            <li><code>Энергетика_Германии_2026_обзор.docx</code> и <code>.pdf</code> — итоговая справка.</li>
+                            <li><code>assets/chart_mix.png</code>, <code>chart_capacity.png</code>, <code>chart_prices.png</code>, <code>chart_climate.png</code>, <code>chart_demand.png</code> — визуальные референсы.</li>
+                            <li><code>scripts/energy_data.py</code> — структурированные исходные значения; <code>scripts/make_charts.py</code> — примеры того, как из них собраны графики.</li>
+                        </ul>
+                        <p>Для DataLens используем пять сюжетов: структура генерации, мощности ВИЭ, цены, климат и спрос. Цены технически удобнее показать двумя графиками — «Домохозяйства» и «Оптовый рынок», потому что у них разные единицы измерения.</p>
+                        <p>Срез данных — <strong>21.12.2026</strong>. Это важно, потому что часть показателей прогнозная и привязана к дате подготовки справки.</p>
+                        <div class="checkpoint"><strong>Проверка:</strong> исходные файлы найдены, сюжеты и единицы измерения понятны. Дополнительных внешних данных на этом этапе не требуется.</div>
+                    </div>
+                </details>
+
+                <details class="step" id="step-0-2" data-status="done">
+                    <summary>
+                        <span class="step-num">0.2</span>
+                        <span class="step-title">Цель, границы и критерии готовности</span>
+                        <span class="badge done">готово</span>
+                    </summary>
+                    <div class="step-body">
+                        <p class="step-lead">Результат обучения — не «красивая картинка», а воспроизводимая цепочка: код лежит в GitHub, объекты живут в DataLens, их можно пересобрать и объяснить.</p>
+                        <p>После прохождения плана должны быть получены:</p>
+                        <ul>
+                            <li>публичный GitHub-репозиторий с данными, JS-кодом вкладок, Python-скриптами и этим планом;</li>
+                            <li>воркбук DataLens;</li>
+                            <li>один датасет, из которого читаются все графики;</li>
+                            <li>шесть Editor-чартов по пяти сюжетам (цены — два виджета);</li>
+                            <li>дашборд с вкладками, заголовками, графиками, пояснениями и ссылками на источники;</li>
+                            <li>README, где описаны схема процесса, ID объектов и порядок обновления.</li>
+                        </ul>
+                        <p><strong>Критерии приёмки:</strong> датасет открывается и содержит корректные типы полей; все чарты отрисовываются без ошибок; дашборд валидируется; у графиков есть подписи, единицы и источники; код можно менять и перезаливать без пересоздания объектов.</p>
+                        <p><strong>За рамками первой версии:</strong> сложные селекторы и параметры, публичное встраивание, полностью автоматическая загрузка файла в DataLens через API. Это следующие итерации, а не условие базового прохождения.</p>
+                        <p>Правило обучения: после каждого крупного этапа фиксировать в README, что было сделано, какие ID получены и что оказалось неочевидным.</p>
+                        <div class="checkpoint"><strong>Проверка:</strong> цель и границы зафиксированы. Этот план — одновременно оглавление, инструкция и трекер прогресса.</div>
+                    </div>
+                </details>
+
+                <details class="step" id="step-0-3" data-status="pending">
+                    <summary>
+                        <span class="step-num">0.3</span>
+                        <span class="step-title">GitHub-репозиторий и структура</span>
+                        <span class="badge pending">ожидает</span>
+                    </summary>
+                    <div class="step-body">
+                        <p class="step-lead">GitHub — источник правды для данных и кода. DataLens не будет читать код из репозитория автоматически: его туда отправляет наш Python-скрипт. Но именно в GitHub удобно хранить версии и объяснять, что происходит.</p>
+                        <p>Создайте в аккаунте <a href="https://github.com/Alina-Bagaeva" target="_blank" rel="noreferrer">Alina-Bagaeva</a> репозиторий <code>germany-energy-datalens</code>. Для первого прохождения выберите <strong>Public</strong>: так позже можно включить GitHub Pages и при желании отдавать данные по публичной ссылке. Энергетическая статистика — публичные данные, секретов в репозитории быть не должно.</p>
+                        <p>Если репозиторий ещё пустой, склонируйте его и создайте скелет:</p>
+                        <pre><code>git clone https://github.com/Alina-Bagaeva/germany-energy-datalens.git
+cd germany-energy-datalens
+
+mkdir -p config data scripts datalens/charts docs</code></pre>
+                        <p>Целевая структура:</p>
+                        <pre><code>germany-energy-datalens/
+├── README.md
+├── .gitignore
+├── .env.example
+├── config/
+│   └── ids.json
+├── data/
+│   └── germany_energy.csv
+├── scripts/
+│   ├── export_datalens_csv.py
+│   └── build_charts.py
+├── datalens/
+│   └── charts/
+│       ├── mix/
+│       │   ├── sources.js
+│       │   └── prepare.js
+│       ├── capacity/
+│       ├── prices_household/
+│       ├── prices_wholesale/
+│       ├── climate/
+│       └── demand/
+└── docs/
+    └── index.html   ← этот интерактивный план</code></pre>
+                        <p>Минимальный <code>.gitignore</code>:</p>
+                        <pre><code>.venv/
+__pycache__/
+.env
+*.pyc
+.DS_Store</code></pre>
+                        <p><code>.env.example</code> содержит только имена переменных, без значений:</p>
+                        <pre><code>DATALENS_ORG_ID=
+DATALENS_IAM_TOKEN=</code></pre>
+                        <p>Зафиксируйте первый коммит:</p>
+                        <pre><code>git add .
+git commit -m "chore: project skeleton"
+git push -u origin main</code></pre>
+                        <div class="callout warn"><strong>Безопасность:</strong> IAM-токен DataLens, GitHub-токен и пароли никогда не коммитятся. <code>.env</code> должен быть в <code>.gitignore</code>. Если используете GitHub CLI, авторизуйтесь через <code>gh auth login</code>; если нет — обычный HTTPS-доступ с credential helper или GitHub Desktop.</div>
+                        <div class="checkpoint"><strong>Проверка:</strong> репозиторий открывается по адресу <code>https://github.com/Alina-Bagaeva/germany-energy-datalens</code>, в нём есть структура папок, <code>git status</code> чистый, секретов в истории нет.</div>
+                    </div>
+                </details>
+
+                <details class="step" id="step-0-4" data-status="pending">
+                    <summary>
+                        <span class="step-num">0.4</span>
+                        <span class="step-title">Доступ к DataLens и инструменты</span>
+                        <span class="badge pending">ожидает</span>
+                    </summary>
+                    <div class="step-body">
+                        <p class="step-lead">GitHub-аккаунт не заменяет доступ к DataLens. Это две разные системы: GitHub хранит код, а DataLens требует организацию Yandex Cloud, организацию с включённым DataLens и IAM-токен для API.</p>
+                        <h4>Что нужно получить</h4>
+                        <ol>
+                            <li>Организацию Yandex Cloud с доступом к DataLens.</li>
+                            <li><strong>Organization ID</strong> — он будет отправляться в заголовке <code>x-dl-org-id</code>.</li>
+                            <li>Права на создание воркбука, подключения, датасета, чартов и дашборда.</li>
+                            <li>IAM-токен: через <code>yc iam create-token</code> или автоматически из CLI <code>yc</code>. Токен живёт 12 часов, поэтому для длительной работы лучше установить <code>yc</code> и авторизоваться в нём.</li>
+                        </ol>
+                        <h4>Рабочее окружение</h4>
+                        <pre><code>python3 -m venv .venv
+source .venv/bin/activate
+pip install datalens-sdk</code></pre>
+                        <p>Для проверки синтаксиса JS-кода пригодится Node.js. Для Git — обычный <code>git</code>. Установка GitHub CLI (<code>gh</code>) не обязательна, но упрощает работу с репозиторием.</p>
+                        <p>Локальный <code>.env</code>:</p>
+                        <pre><code>DATALENS_ORG_ID=...
+DATALENS_IAM_TOKEN=...</code></pre>
+                        <p>SDK не загружает <code>.env</code> автоматически. Перед запуском экспортируйте переменные в оболочку:</p>
+                        <pre><code>set -a
+source .env
+set +a</code></pre>
+                        <p>Альтернатива — подключить <code>python-dotenv</code> в начале скрипта.</p>
+                        <p>Если используете статический токен, клиент создаётся так:</p>
+                        <pre><code>import os
+from datalens_sdk import DataLensClientYC, StaticYCIAMAuthProvider
+
+client = DataLensClientYC(
+    auth=StaticYCIAMAuthProvider(
+        org_id=os.environ["DATALENS_ORG_ID"],
+        token=os.environ["DATALENS_IAM_TOKEN"],
+    )
+)</code></pre>
+                        <p>Если установлен и настроен <code>yc</code>, достаточно <code>DataLensClientYC()</code>: SDK сам получит и обновит IAM-токен.</p>
+                        <div class="callout warn"><strong>Состояние на 24.12.2026:</strong> в рабочей среде уже есть <code>git</code>, Python и Node.js, но нет <code>gh</code>, <code>yc</code> и переменных <code>DATALENS_*</code>. Поэтому шаги 0.3–0.4 требуют настройки доступа пользователем; токен в чат присылать нельзя.</div>
+                        <div class="checkpoint"><strong>Проверка:</strong> <code>python -c "import datalens_sdk"</code> проходит без ошибки; токен и Organization ID доступны локально; вы понимаете, кто и где владеет воркбуком.</div>
+                    </div>
+                </details>
+
+                <a class="to-top" href="#toc">↑ к оглавлению</a>
+            </div>
+        </details>
+
+        <details class="stage" id="stage-1" data-stage="1">
+            <summary>
+                <span class="stage-num">1</span>
+                <span class="stage-main">
+                    <span class="stage-title">Воркбук, подключение, датасет</span>
+                    <span class="stage-subtitle">CSV → файловое подключение → датасет, который читают все чарты</span>
+                </span>
+                <span class="stage-progress" data-stage-progress>0 / 5</span>
+            </summary>
+            <div class="stage-body">
+                <p class="stage-goal"><strong>Цель этапа:</strong> получить в DataLens датасет с предсказуемыми полями. Воркбук создаём раньше датасета, потому что подключение, датасет и чарты будут находиться внутри него.</p>
+
+                <details class="step" id="step-1-1" data-status="pending">
+                    <summary>
+                        <span class="step-num">1.1</span>
+                        <span class="step-title">Экспорт данных в tidy CSV</span>
+                        <span class="badge pending">ожидает</span>
+                    </summary>
+                    <div class="step-body">
+                        <p class="step-lead">Один датасет — один «длинный» CSV. Отдельная колонка <code>chart</code> позволяет одному набору полей обслуживать все графики, а JS-код на вкладке Sources просто фильтрует нужный сюжет.</p>
+                        <p>Схема CSV:</p>
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr><th>Поле</th><th>Тип</th><th>Назначение</th></tr></thead>
+                                <tbody>
+                                    <tr><td><code>chart</code></td><td>string</td><td>Ключ сюжета: <code>mix</code>, <code>capacity</code>, <code>prices_household</code>, <code>prices_wholesale</code>, <code>climate</code>, <code>demand</code>.</td></tr>
+                                    <tr><td><code>series</code></td><td>string</td><td>Имя серии внутри графика, например «ВИЭ» или «2030 (цель)».</td></tr>
+                                    <tr><td><code>x</code></td><td>string</td><td>Подпись категории: год или технология.</td></tr>
+                                    <tr><td><code>x_order</code></td><td>integer</td><td>Порядок категорий на оси.</td></tr>
+                                    <tr><td><code>value</code></td><td>float</td><td>Числовое значение.</td></tr>
+                                    <tr><td><code>unit</code></td><td>string</td><td>Единица измерения.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p>Что откуда берём:</p>
+                        <ul>
+                            <li><code>mix</code> — <code>GROSS_MIX</code>: шесть серий, годы 2021–2025, единица ТВт·ч.</li>
+                            <li><code>capacity</code> — <code>CAPACITY</code>: солнце, ветер на суше, ветер на море; серии «2025 (факт)» и «2030 (цель)», единица ГВт.</li>
+                            <li><code>prices_household</code> — <code>PRICES["household"]</code>: 2023–2026, единица ц/кВт·ч.</li>
+                            <li><code>prices_wholesale</code> — <code>PRICES["wholesale"]</code>, плюс III кв. 2026 и форвард 2027; единица €/МВт·ч.</li>
+                            <li><code>climate</code> — <code>CLIMATE</code>: факт/цель и прогноз по годам до 2045, единица млн т CO₂-экв.</li>
+                            <li><code>demand</code> — <code>DEMAND</code>: факт 2025, нижняя и верхняя оценки на 2030, 2037, 2045, единица ТВт·ч.</li>
+                        </ul>
+                        <p>Фрагмент скрипта <code>scripts/export_datalens_csv.py</code>:</p>
+                        <pre><code>import csv
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import energy_data as D
+
+rows = []
+
+def add(chart, series, x, x_order, value, unit):
+    rows.append({
+        "chart": chart,
+        "series": series,
+        "x": str(x),
+        "x_order": x_order,
+        "value": value,
+        "unit": unit,
+    })
+
+for series, values in D.GROSS_MIX.items():
+    for year, value in zip(D.YEARS, values):
+        add("mix", series, year, year, value, "ТВт·ч")
+
+# Аналогично добавляются capacity, prices_household,
+# prices_wholesale, climate и demand.
+
+with open("data/germany_energy.csv", "w", encoding="utf-8", newline="") as file:
+    writer = csv.DictWriter(file, fieldnames=["chart", "series", "x", "x_order", "value", "unit"])
+    writer.writeheader()
+    writer.writerows(rows)</code></pre>
+                        <div class="callout"><strong>Почему <code>x</code> — строка:</strong> на одной оси могут быть как годы, так и названия технологий. Числовой порядок храним отдельно в <code>x_order</code>, чтобы не зависеть от алфавитной сортировки.</div>
+                        <div class="checkpoint"><strong>Проверка:</strong> <code>data/germany_energy.csv</code> создан, в нём около 60 строк, шесть уникальных значений <code>chart</code>, нет пустых значений в <code>value</code> и <code>x</code>.</div>
+                    </div>
+                </details>
+
+                <details class="step" id="step-1-2" data-status="pending">
+                    <summary>
+                        <span class="step-num">1.2</span>
+                        <span class="step-title">Создать воркбук</span>
+                        <span class="badge pending">ожидает</span>
+                    </summary>
+                    <div class="step-body">
+                        <p class="step-lead">Воркбук — контейнер DataLens. В нём лежат подключения, датасеты, чарты и дашборды. Его ID понадобится SDK почти для каждого следующего шага.</p>
+                        <p>Для первого прохождения удобнее создать воркбук в интерфейсе:</p>
+                        <ol>
+                            <li>Откройте DataLens и перейдите в раздел воркбуков.</li>
+                            <li>Нажмите «Создать воркбук», укажите название <strong>«Энергетика Германии 2026»</strong>.</li>
+                            <li>Сохраните воркбук и скопируйте его ID через меню объекта.</li>
+                        </ol>
+                        <p>Тот же шаг через SDK:</p>
+                        <pre><code>from datalens_sdk import DataLensClientYC
+
+with DataLensClientYC() as client:
+    workbook = client.create.workbook(
+        name="Энергетика Германии 2026",
+        collection=None,
+    ).description("Учебный проект: дашборд по энергетике Германии").build()
+
+    print(workbook.id)</code></pre>
+                        <p>После создания откройте воркбук в UI и запомните ссылку вида <code>https://datalens.ru/workbooks/&lt;workbookId&gt;</code>.</p>
+                        <div class="callout"><strong>Зачем это раньше датасета:</strong> подключение и датасет будут созданы внутри воркбука. Если сначала создать их в корне коллекции, потом всё равно придётся переносить или связывать объекты.</div>
+                        <div class="checkpoint"><strong>Проверка:</strong> воркбук виден в DataLens, вы можете открыть его и скопировать ID.</div>
+                    </div>
+                </details>
+
+                <details class="step" id="step-1-3" data-status="pending">
+                    <summary>
+                        <span class="step-num">1.3</span>
+                        <span class="step-title">Файловое подключение и загрузка CSV</span>
+                        <span class="badge pending">ожидает</span>
+                    </summary>
+                    <div class="step-body">
+                        <p class="step-lead">На этом шаге CSV превращается в подключение DataLens. Это единственное место, где файл загружается вручную: в текущей публичной спецификации DataLens API нет метода создания подключения типа Files.</p>
+                        <ol>
+                            <li>Откройте созданный воркбук.</li>
+                            <li>Нажмите «Создать» → «Подключение».</li>
+                            <li>В разделе «Файлы и сервисы» выберите <strong>Файлы</strong>.</li>
+                            <li>Нажмите «Загрузить файлы» и выберите <code>data/germany_energy.csv</code>.</li>
+                            <li>Укажите кодировку <code>utf-8</code>, разделитель «Запятая», включите заголовок столбцов.</li>
+                            <li>Назовите подключение <code>germany_energy_files</code> и создайте его.</li>
+                        </ol>
+                        <p>Документация DataLens по шагам: <a href="https://yandex.cloud/ru/docs/datalens/operations/connection/create-file" target="_blank" rel="noreferrer">Создание подключения к файлу</a>.</p>
+                        <p>Скопируйте ID подключения — он пригодится для проверки, но для самих чартов достаточно ID датасета.</p>
+                        <div class="callout"><strong>Если нужен полностью API-путь:</strong> в будущем данные можно положить в ClickHouse/PostgreSQL, либо отдавать JSON через GitHub Pages и API Connector. Это отдельная итерация; для первого прохождения Files даёт минимум движущихся частей.</div>
+                        <div class="checkpoint"><strong>Проверка:</strong> в предпросмотре подключения видны строки CSV и русские названия серий не превратились в «кракозябры».</div>
+                    </div>
+                </details>
+
+                <details class="step" id="step-1-4" data-status="pending">
+                    <summary>
+                        <span class="step-num">1.4</span>
+                        <span class="step-title">Создать датасет и проверить поля</span>
+                        <span class="badge pending">ожидает</span>
+                    </summary>
+                    <div class="step-body">
+                        <p class="step-lead">Датасет — контракт между данными и кодом чартов. Пока названия и типы полей не зафиксированы, JS-код писать рано.</p>
+                        <ol>
+                            <li>В воркбуке нажмите «Создать» → «Датасет».</li>
+                            <li>Выберите подключение <code>germany_energy_files</code> и файл <code>germany_energy.csv</code>.</li>
+                            <li>Проверьте, что поля названы <code>chart</code>, <code>series</code>, <code>x</code>, <code>x_order</code>, <code>value</code>, <code>unit</code>.</li>
+                            <li>Задайте типы: <code>chart</code>, <code>series</code>, <code>x</code>, <code>unit</code> — измерения-строки; <code>x_order</code> — целое число; <code>value</code> — числовая мера.</li>
+                            <li>Сохраните датасет с именем <code>germany_energy</code> и скопируйте его ID.</li>
+                        </ol>
+                        <div class="callout warn"><strong>Важно:</strong> на вкладке Sources мы будем обращаться к полям по их <strong>названиям</strong>. Если переименовать поле в датасете, придётся менять все чарты. На первом проходе зафиксируйте имена как есть.</div>
+                        <p>Для проверки откройте предпросмотр и убедитесь, что:</p>
+                        <ul>
+                            <li><code>value</code> отображается как число, а не как строка;</li>
+                            <li><code>x_order</code> — целочисленное поле;</li>
+                            <li>фильтр по <code>chart = mix</code> возвращает строки за 2021–2025 годы;</li>
+                            <li>в данных нет пустых строк и дублей «chart + series + x».</li>
+                        </ul>
+                        <div class="checkpoint"><strong>Проверка:</strong> датасет открывается, схема и типы полей соответствуют таблице, ID датасета сохранён.</div>
+                    </div>
+                </details>
+
+                <details class="step" id="step-1-5" data-status="pending">
+                    <summary>
+                        <span class="step-num">1.5</span>
+                        <span class="step-title">Зафиксировать ID и конфигурацию</span>
+                        <span class="badge pending">ожидает</span>
+                    </summary>
+                    <div class="step-body">
+                        <p class="step-lead">ID объектов — это «адреса» в API. Они не являются секретами, поэтому их можно хранить в репозитории, но токены — нельзя.</p>
+                        <p>Создайте <code>config/ids.json</code>:</p>
+                        <pre><code>{
+  "workbook_id": "&lt;ID воркбука&gt;",
+  "dataset_id": "&lt;ID датасета&gt;",
+  "connection_id": "&lt;ID файлового подключения&gt;",
+  "charts": {},
+  "dashboard_id": null
+}</code></pre>
+                        <p>Проверьте доступ через API:</p>
+                        <pre><code>import json
+from datalens_sdk import DataLensClientYC
+
+ids = json.loads(open("config/ids.json", encoding="utf-8").read())
+
+with DataLensClientYC() as client:
+    workbook = client.get.workbook(by_id=ids["workbook_id"])
+    dataset = client.get.dataset(by_id=ids["dataset_id"])
+    print(workbook.name)
+    print(dataset.name)</code></pre>
+                        <p>Если вместо CLI <code>yc</code> используется статический токен, подставьте <code>DataLensClientYC(auth=StaticYCIAMAuthProvider(...))</code>, как в шаге 0.4.</p>
+                        <div class="callout"><strong>Почему датасет — центр:</strong> чарты не хранят данные внутри себя. Они ссылаются на датасет через <code>meta.links</code> и запрашивают его поля на вкладке Sources. Поэтому смена данных в датасете автоматически отразится на всех графиках.</div>
+                        <div class="checkpoint"><strong>Проверка:</strong> SDK читает воркбук и датасет по ID, их имена ожидаемые. Ручная подготовка данных завершена, дальше — код и API.</div>
+                    </div>
+                </details>
+
+                <a class="to-top" href="#toc">↑ к оглавлению</a>
+            </div>
+        </details>
+
+        <details class="stage" id="stage-2" data-stage="2">
+            <summary>
+                <span class="stage-num">2</span>
+                <span class="stage-main">
+                    <span class="stage-title">Код Editor-чартов</span>
+                    <span class="stage-subtitle">JavaScript вкладок, который превращает строки датасета в график</span>
+                </span>
+                <span class="stage-progress" data-stage-progress>0 / 5</span>
+            </summary>
+            <div class="stage-body">
+                <p class="stage-goal"><strong>Цель этапа:</strong> написать в репозитории код для всех Editor-чартов и проверить его до отправки в DataLens. Код вкладок хранится в GitHub, а не в датасете.</p>
+
+                <details class="step" id="step-2-1" data-status="pending">
+                    <summary>
+                        <span class="step-num">2.1</span>
+                        <span class="step-title">Как устроен Editor-чарт</span>
+                        <span class="badge pending">ожидает</span>
+                    </summary>
+                    <div class="step-body">
+                        <p class="step-lead">Editor-чарт в API — это набор строк с JavaScript-кодом вкладок. При создании через API мы отправляем эти строки в полях <code>data.sources</code>, <code>data.prepare</code>, <code>data.config</code>, <code>data.params</code>, <code>data.controls</code> и <code>data.meta</code>.</p>
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr><th>Вкладка</th><th>Что содержит</th><th>Роль в нашем проекте</th></tr></thead>
+                                <tbody>
+                                    <tr><td><code>meta</code></td><td>JSON со ссылками на объекты</td><td>Связь датасета с алиасом, например <code>energyDataset</code>.</td></tr>
+                                    <tr><td><code>sources</code></td><td>JavaScript-объект с запросами к данным</td><td>Читает поля датасета через <code>buildSource</code>.</td></tr>
+                                    <tr><td><code>prepare</code></td><td>JavaScript, возвращающий конфигурацию визуализации</td><td>Фильтрует нужный сюжет и собирает данные для Gravity UI Charts.</td></tr>
+                                    <tr><td><code>config</code></td><td>JavaScript с событиями и дополнительными настройками</td><td>Пока оставляем пустым: drilldown и cross-filtering — следующий этап.</td></tr>
+                                    <tr><td><code>params</code></td><td>Параметры по умолчанию</td><td>Пока пусто; понадобится, если добавим селекторы.</td></tr>
+                                    <tr><td><code>controls</code></td><td>Локальные контролы чарта</td><td>Пока пусто.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p>Для интерактивных графиков используем тип <code>d3_node</code> (Gravity UI Charts). В терминах API он создаётся через <code>createEditorChart</code>; у объекта будет <code>wire_type = d3_node</code>. Для таблиц есть <code>table_node</code>, для Markdown — <code>markdown_node</code>, для произвольного HTML/SVG — <code>advanced-chart_node</code>.</p>
+                        <div class="callout warn"><strong>Частая ловушка:</strong> у Gravity UI Charts визуальные свойства (серии, оси, легенда, цвета) задаются на вкладке <code>prepare</code>, а <code>config</code> — это про события и интерактивность. Не путайте их.</div>
+                        <p>Код вкладок исполняется на сервере DataLens. Функции внутри <code>Editor.wrapFn</code> исполняются в браузере и имеют ограничения по замыканиям. Подключить произвольный npm-пакет нельзя: используйте штатные модули DataLens, например <code>libs/dataset/v2</code>.</p>
+                        <p>Официальные материалы: <a href="https://yandex.cloud/ru/docs/datalens/charts/editor/tabs" target="_blank" rel="noreferrer">вкладки Editor</a> и <a href="https://yandex.cloud/ru/docs/datalens/charts/editor/widgets/gravity-ui" target="_blank" rel="noreferrer">Chart (Gravity UI Charts)</a>.</p>
+                        <div class="checkpoint"><strong>Проверка:</strong> вы можете объяснить, за что отвечает каждая вкладка, и почему визуальная конфигурация лежит в <code>prepare</code>.</div>
+                    </div>
+                </details>
+
+                <details class="step" id="step-2-2" data-status="pending">
+                    <summary>
+                        <span class="step-num">2.2</span>
+                        <span class="step-title">Контракт данных и шаблон кода</span>
+                        <span class="badge pending">ожидает</span>
+                    </summary>
+                    <div class="step-body">
+                        <p class="step-lead">У всех чартов будет общий каркас: одинаковые поля, одинаковая структура файлов и один способ получить строки. Различаются только фильтр сюжета, серии и тип визуализации.</p>
+                        <p>Для каждого графика создаём папку в <code>datalens/charts/</code>:</p>
+                        <pre><code>datalens/charts/mix/
+├── sources.js
+└── prepare.js</code></pre>
+                        <p>Файл <code>sources.js</code> одинаков для всех графиков:</p>
+                        <pre><code>const {buildSource} = require('libs/dataset/v2');
+
+module.exports = {
+    energy: buildSource({
+        datasetId: Editor.getId('energyDataset'),
+        columns: ['chart', 'series', 'x', 'x_order', 'value', 'unit'],
+    }),
+};</code></pre>
+                        <p>Алиас <code>energyDataset</code> должен быть описан в <code>meta</code> чарта. В JSON это выглядит так:</p>
+                        <pre><code>{
+    "links": {
+        "energyDataset": "&lt;datasetId&gt;"
+    }
+}</code></pre>
+                        <p>В <code>prepare.js</code> получаем строки и отдаём объект конфигурации Gravity UI Charts:</p>
+                        <pre><code>const Dataset = require('libs/dataset/v2');
+
+const rows = Dataset.getDatasetRows({datasetName: 'energy'})
+    .filter((row) => row.chart === 'mix');
+
+// ...преобразование rows в series, xAxis, yAxis...
+
+module.exports = {
+    // конфигурация графика
+};</code></pre>
+                        <p>Соглашения проекта: 4 пробела на уровень, одинарные кавычки, точки с запятой, названия переменных на английском, заголовки и подписи на русском. Dataset ID в JS не хардкодим: <code>meta</code> генерирует Python-скрипт из <code>config/ids.json</code>.</p>
+                        <div class="checkpoint"><strong>Проверка:</strong> в каждой папке есть <code>sources.js</code> и <code>prepare.js</code>; список колонок совпадает с полями датасета; алиас датасета одинаковый.</div>
+                    </div>
+                </details>
+
+                <details class="step" id="step-2-3" data-status="pending">
+                    <summary>
+                        <span class="step-num">2.3</span>
+                        <span class="step-title">Чарт 1: структура генерации</span>
+                        <span class="badge pending">ожидает</span>
+                    </summary>
+                    <div class="step-body">
+                        <p class="step-lead">Первый чарт — столбчатая диаграмма с процентной укладкой (100 % stacked). Он показывает, как менялась доля источников в валовой генерации в 2021–2025 годах.</p>
+                        <p>Для сюжета <code>mix</code> используем <code>stacking: 'percent'</code>: DataLens сам посчитает доли из абсолютных ТВт·ч. Не нужно заранее пересчитывать проценты в CSV.</p>
+                        <p>Полный <code>datalens/charts/mix/prepare.js</code>:</p>
+                        <pre><code>const Dataset = require('libs/dataset/v2');
+
+const rows = Dataset.getDatasetRows({datasetName: 'energy'})
+    .filter((row) => row.chart === 'mix');
+
+const seriesOrder = [
+    'Бурый уголь',
+    'Каменный уголь',
+    'Природный газ',
+    'Атомная энергия',
+    'ВИЭ',
+    'Прочие',
+];
+
+const colors = {
+    'Бурый уголь': '#8C5A3C',
+    'Каменный уголь': '#4C5660',
+    'Природный газ': '#DE8B2D',
+    'Атомная энергия': '#8B6BB1',
+    'ВИЭ': '#2A9D8F',
+    'Прочие': '#C2CBD4',
+};
+
+const orderByX = new Map(rows.map((row) => [row.x, row.x_order]));
+const xCategories = [...new Set(rows.map((row) => row.x))]
+    .sort((left, right) => orderByX.get(left) - orderByX.get(right));
+
+const seriesNames = seriesOrder.filter((name) =>
+    rows.some((row) => row.series === name)
+);
+
+module.exports = {
+    title: {
+        text: 'Валовая генерация электроэнергии по источникам, 2021–2025',
+    },
+    legend: {enabled: true},
+    series: {
+        data: seriesNames.map((seriesName) => ({
+            type: 'bar-x',
+            name: seriesName,
+            color: colors[seriesName],
+            stacking: 'percent',
+            data: xCategories.map((x, index) => {
+                const row = rows.find((candidate) =>
+                    candidate.series === seriesName && candidate.x === x
+                );
+                return {x: index, y: row ? row.value : null};
+            }),
+        })),
+    },
+    xAxis: {
+        type: 'category',
+        categories: xCategories,
+    },
+    yAxis: [
+        {title: {text: 'Доля, %'}},
+    ],
+};</code></pre>
+                        <p>Gravity UI Charts ожидает для категориальной оси <code>x</code> как индекс в массиве <code>categories</code>. Поэтому в точке данных стоит <code>x: index</code>, а не год напрямую. Если значение отсутствует, возвращаем <code>null</code>, а не <code>0</code>: ноль — это реальное значение.</p>
+                        <p>Проверить визуально можно в DataLens через создание временного Editor-чарта или сразу после шага 3.2. На вкладке Prepare нажмите «Execute» и убедитесь, что получилось пять столбцов по 100 %.</p>
+                        <div class="checkpoint"><strong>Проверка:</strong> код синтаксически валиден, серии идут в нужном порядке, цвета соответствуют справке, подписи оси — годы.</div>
+                    </div>
+                </details>
+
+                <details class="step" id="step-2-4" data-status="pending">
+                    <summary>
+                        <span class="step-num">2.4</span>
+                        <span class="step-title">Остальные сюжеты: мощность, цены, климат, спрос</span>
+                        <span class="badge pending">ожидает</span>
+                    </summary>
+                    <div class="step-body">
+                        <p class="step-lead">Все остальные чарты — вариации того же шаблона. Меняются фильтр по <code>chart</code>, серии, единицы и тип серии Gravity UI Charts.</p>
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr><th>Папка кода</th><th><code>chart</code> в CSV</th><th>Тип</th><th>Серии / ось</th><th>Единица</th></tr></thead>
+                                <tbody>
+                                    <tr><td><code>capacity</code></td><td><code>capacity</code></td><td><code>bar-x</code>, grouped</td><td>«2025 (факт)», «2030 (цель)»; ось — технологии</td><td>ГВт</td></tr>
+                                    <tr><td><code>prices_household</code></td><td><code>prices_household</code></td><td><code>bar-x</code></td><td>«Домохозяйства»; ось — годы</td><td>ц/кВт·ч</td></tr>
+                                    <tr><td><code>prices_wholesale</code></td><td><code>prices_wholesale</code></td><td><code>line</code></td><td>«Оптовый рынок»; годы и кварталы</td><td>€/МВт·ч</td></tr>
+                                    <tr><td><code>climate</code></td><td><code>climate</code></td><td><code>bar-x</code>, grouped</td><td>«Факт / цель», «Прогноз»; ось — годы</td><td>млн т CO₂-экв.</td></tr>
+                                    <tr><td><code>demand</code></td><td><code>demand</code></td><td><code>bar-x</code>, grouped</td><td>«Нижняя оценка», «Верхняя оценка»; ось — годы</td><td>ТВт·ч</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <ul>
+                            <li><strong>capacity:</strong> здесь <code>x</code> — не время, а технология: «Солнце», «Ветер на суше», «Ветер на море». <code>x_order</code> задаёт порядок 1–3. Серии — факт 2025 и цель 2030.</li>
+                            <li><strong>prices_household и prices_wholesale:</strong> это два разных чарта, потому что единицы разные. На дашборде поставим их рядом или в один виджет с вкладками.</li>
+                            <li><strong>prices_wholesale:</strong> значения 2027 года — форвардная оценка; подпись об этом лучше вынести в текст или заголовок, не смешивая с фактическими годами.</li>
+                            <li><strong>climate:</strong> для отсутствующих значений (например, прогноза за 1990 год) используем <code>null</code> и не рисуем столбец.</li>
+                            <li><strong>demand:</strong> факт 2025 можно показать отдельной линией/подписью, а диапазон 2030–2045 — двумя сериями столбцов.</li>
+                        </ul>
+                        <p>Если хочется повторить стиль справки, цвета серий берём из палитры <code>scripts/energy_data.py</code>: navy, teal, amber, grey. Для каждого графика задаём свой небольшой mapping цветов, как в <code>mix</code>.</p>
+                        <div class="callout"><strong>Не усложняйте первый проход:</strong> сначала один график на сюжет с корректными данными и подписями. Красивые data labels, форматирование чисел, произвольные оси и анимации можно добавить после того, как дашборд собран.</div>
+                        <div class="checkpoint"><strong>Проверка:</strong> в репозитории шесть папок кода, каждая содержит <code>sources.js</code> и <code>prepare.js</code>; все они фильтруют правильный <code>chart</code>.</div>
+                    </div>
+                </details>
+
+                <details class="step" id="step-2-5" data-status="pending">
+                    <summary>
+                        <span class="step-num">2.5</span>
+                        <span class="step-title">Локальная проверка и стиль</span>
+                        <span class="badge pending">ожидает</span>
+                    </summary>
+                    <div class="step-body">
+                        <p class="step-lead">DataLens не запускает код локально, но синтаксические ошибки JS дешевле поймать до API. Полную проверку отрисовки всё равно делаем в DataLens.</p>
+                        <p>Проверка синтаксиса всех файлов:</p>
+                        <pre><code>for file in datalens/charts/*/*.js; do
+    node --check "$file"
+done</code></pre>
+                        <p>Node проверяет только синтаксис: <code>require('libs/dataset/v2')</code> при этом не исполняется. Это нормально — модуль доступен только внутри DataLens.</p>
+                        <p>Полезные локальные проверки:</p>
+                        <ul>
+                            <li>все <code>chart</code>-ключи из кода существуют в CSV и датасете;</li>
+                            <li>нет опечаток в названиях серий и полей;</li>
+                            <li>единицы измерения в подписях совпадают с данными;</li>
+                            <li>для отсутствующих точек возвращается <code>null</code>, а не <code>0</code>;</li>
+                            <li>все <code>sources.js</code> запрашивают одинаковый набор колонок.</li>
+                        </ul>
+                        <p>После проверки закоммитьте код:</p>
+                        <pre><code>git add datalens
+git commit -m "feat: add editor chart tabs"
+git push</code></pre>
+                        <div class="callout"><strong>Официальный стиль вкладок:</strong> 4 пробела, одинарные кавычки, точки с запятой. Если Prettier уже используется, подойдут <code>tabWidth: 4</code>, <code>singleQuote: true</code>, <code>semi: true</code>.</div>
+                        <div class="checkpoint"><strong>Проверка:</strong> <code>node --check</code> проходит для всех файлов; код лежит в Git; вы готовы отправить его в DataLens.</div>
+                    </div>
+                </details>
+
+                <a class="to-top" href="#toc">↑ к оглавлению</a>
+            </div>
+        </details>
+
+        <details class="stage" id="stage-3" data-stage="3">
+            <summary>
+                <span class="stage-num">3</span>
+                <span class="stage-main">
+                    <span class="stage-title">Загрузка кодов в воркбук</span>
+                    <span class="stage-subtitle">Python-скрипт превращает файлы вкладок в объекты Editor-чартов</span>
+                </span>
+                <span class="stage-progress" data-stage-progress>0 / 4</span>
+            </summary>
+            <div class="stage-body">
+                <p class="stage-goal"><strong>Цель этапа:</strong> создать в воркбуке шесть Editor-чартов из файлов кода и сохранить их ID. «Загрузка кода» здесь — это не загрузка файла, а запись строк вкладок в объект чарта через API.</p>
+
+                <details class="step" id="step-3-1" data-status="pending">
+                    <summary>
+                        <span class="step-num">3.1</span>
+                        <span class="step-title">Скрипт синхронизации кода</span>
+                        <span class="badge pending">ожидает</span>
+                    </summary>
+                    <div class="step-body">
+                        <p class="step-lead">Скрипт <code>scripts/build_charts.py</code> читает файлы из <code>datalens/charts</code>, генерирует <code>meta</code> с ID датасета и создаёт или обновляет чарты в воркбуке.</p>
+                        <p>Каркас скрипта:</p>
+                        <pre><code>import json
+from pathlib import Path
+
+from datalens_sdk import DataLensClientYC, EntryLocation
+
+ROOT = Path(__file__).resolve().parents[1]
+IDS = json.loads((ROOT / "config/ids.json").read_text(encoding="utf-8"))
+WORKBOOK_ID = IDS["workbook_id"]
+DATASET_ID = IDS["dataset_id"]
+
+EMPTY = "module.exports = {};\n"
+META = json.dumps({"links": {"energyDataset": DATASET_ID}}, ensure_ascii=False)
+
+CHARTS = {
+    "mix": "Энергетика · Структура генерации",
+    "capacity": "Энергетика · Мощности ВИЭ",
+    "prices_household": "Энергетика · Цены домохозяйств",
+    "prices_wholesale": "Энергетика · Оптовые цены",
+    "climate": "Энергетика · Выбросы",
+    "demand": "Энергетика · Спрос",
+}
+
+def read_tab(chart_dir: Path, name: str) -> str:
+    path = chart_dir / f"{name}.js"
+    return path.read_text(encoding="utf-8") if path.exists() else EMPTY
+
+with DataLensClientYC() as client:
+    workbook = client.get.workbook(by_id=WORKBOOK_ID)
+
+    for key, title in CHARTS.items():
+        chart_dir = ROOT / "datalens/charts" / key
+        sources = read_tab(chart_dir, "sources")
+        prepare = read_tab(chart_dir, "prepare")
+        config = read_tab(chart_dir, "config")
+        params = read_tab(chart_dir, "params")
+        controls = read_tab(chart_dir, "controls")
+
+        # Найти существующий чарт по отображаемому имени...
+        # Если найден — обновить, если нет — создать.
+
+        chart = (
+            client.create.editor_chart.gravity_charts(
+                name=title,
+                location=EntryLocation.workbook(WORKBOOK_ID),
+            )
+            .meta(META)
+            .sources(sources)
+            .prepare(prepare)
+            .config(config)
+            .params(params)
+            .controls(controls)
+            .build()
+        )
+        IDS["charts"][key] = chart.id
+
+(ROOT / "config/ids.json").write_text(
+    json.dumps(IDS, ensure_ascii=False, indent=2),
+    encoding="utf-8",
+)</code></pre>
+                        <p>Для идемпотентности (чтобы повторный запуск не создавал дубли) найдите чарт в воркбуке:</p>
+                        <pre><code>def find_chart(client, workbook, display_name):
+    matches = [
+        entry
+        for entry in workbook.list_entries(scope="widget", name=display_name)
+        if entry.name.rsplit("/", 1)[-1] == display_name
+    ]
+    if len(matches) > 1:
+        raise RuntimeError(f"Несколько чартов с именем {display_name}")
+    return matches[0] if matches else None</code></pre>
+                        <p>Если чарт уже есть, вместо <code>create</code> используйте:</p>
+                        <pre><code>saved = client.get.editor_chart(
+    by_id=existing.id,
+    workbook_id=WORKBOOK_ID,
+)
+
+chart = (
+    saved.update
+    .meta(META)
+    .sources(sources)
+    .prepare(prepare)
+    .config(config)
+    .params(params)
+    .controls(controls)
+    .mode("save")
+    .execute()
+)</code></pre>
+                        <div class="callout"><strong>Почему не удалять и не пересоздавать:</strong> у чарта есть стабильный ID. Дашборд ссылается на него. Пересоздание меняет ID и ломает связи и права.</div>
+                        <div class="checkpoint"><strong>Проверка:</strong> скрипт запускается, печатает или сохраняет ID чартов, а при повторном запуске не создаёт второй объект с тем же именем.</div>
+                    </div>
+                </details>
+
+                <details class="step" id="step-3-2" data-status="pending">
+                    <summary>
+                        <span class="step-num">3.2</span>
+                        <span class="step-title">Первый чарт через API</span>
+                        <span class="badge pending">ожидает</span>
+                    </summary>
+                    <div class="step-body">
+                        <p class="step-lead">Сначала отправляем только <code>mix</code>. Это позволит проверить всю цепочку на одном объекте, прежде чем создавать пять остальных.</p>
+                        <p>Запуск (если в скрипте есть флаг <code>--only</code>):</p>
+                        <pre><code>python scripts/build_charts.py --only mix</code></pre>
+                        <p>После создания откройте чарт в DataLens:</p>
+                        <pre><code>https://datalens.ru/editor/&lt;chartId&gt;</code></pre>
+                        <p>Проверьте вкладки <strong>Meta</strong>, <strong>Sources</strong>, <strong>Prepare</strong> и нажмите <strong>Execute</strong>. Если предпросмотр строится, значит связка «датасет → Sources → Prepare → чарт» работает.</p>
+                        <p>Проверка через API:</p>
+                        <pre><code>chart = client.get.editor_chart(
+    by_id=chart_id,
+    workbook_id=WORKBOOK_ID,
+    branch="saved",
+)
+print(chart.wire_type)
+print(sorted(chart.data.keys()))
+print(chart.data["prepare"][:200])</code></pre>
+                        <p>Типичные ошибки:</p>
+                        <ul>
+                            <li><code>ERR.CHARTS.INVALID_SOURCE_FORMAT</code> — неверный формат строки вкладки: проверьте <code>node --check</code> и наличие <code>module.exports</code>.</li>
+                            <li>Пустой предпросмотр — проверьте, что <code>chart</code> в CSV и фильтр совпадают, а имена полей в <code>sources.js</code> — с датасетом.</li>
+                            <li><code>403</code> — нет прав или неверный Organization ID.</li>
+                            <li>Не находится датасет — проверьте <code>meta</code> и алиас <code>energyDataset</code>.</li>
+                        </ul>
+                        <div class="checkpoint"><strong>Проверка:</strong> чарт открывается, предпросмотр показывает данные, вкладки сохранились. Это самый важный технический тест проекта.</div>
+                    </div>
+                </details>
+
+                <details class="step" id="step-3-3" data-status="pending">
+                    <summary>
+                        <span class="step-num">3.3</span>
+                        <span class="step-title">Остальные чарты и их ID</span>
+                        <span class="badge pending">ожидает</span>
+                    </summary>
+                    <div class="step-body">
+                        <p class="step-lead">Когда первый чарт работает, создаём остальные из тех же файлов. Имена чартов должны быть стабильными — по ним работает поиск и обновление.</p>
+                        <ol>
+                            <li>Запустите <code>python scripts/build_charts.py</code>.</li>
+                            <li>Убедитесь, что в воркбуке появилось шесть Editor-чартов.</li>
+                            <li>Откройте каждый и проверьте предпросмотр.</li>
+                            <li>Запишите ID всех чартов в <code>config/ids.json</code>.</li>
+                        </ol>
+                        <p>Ожидаемый список имён:</p>
+                        <ul>
+                            <li>Энергетика · Структура генерации</li>
+                            <li>Энергетика · Мощности ВИЭ</li>
+                            <li>Энергетика · Цены домохозяйств</li>
+                            <li>Энергетика · Оптовые цены</li>
+                            <li>Энергетика · Выбросы</li>
+                            <li>Энергетика · Спрос</li>
+                        </ul>
+                        <p>Если у чарта в предпросмотре пустые категории, проверьте, что <code>x</code> в CSV — строка, а не число, и что категориальная ось получает массив строк.</p>
+                        <div class="checkpoint"><strong>Проверка:</strong> все шесть чартов созданы, их ID сохранены; ни один не является дублем предыдущего запуска.</div>
+                    </div>
+                </details>
+
+                <details class="step" id="step-3-4" data-status="pending">
+                    <summary>
+                        <span class="step-num">3.4</span>
+                        <span class="step-title">Обновление кода и версии</span>
+                        <span class="badge pending">ожидает</span>
+                    </summary>
+                    <div class="step-body">
+                        <p class="step-lead">Дальше код чартов будет меняться. Правильный цикл: изменить JS в GitHub → запустить синхронизацию → проверить чарт. ID и ссылки из дашборда при этом сохраняются.</p>
+                        <p>Варианты сохранения:</p>
+                        <ul>
+                            <li><code>.mode("save")</code> — сохранить черновик версии, не публикуя;</li>
+                            <li><code>.mode("publish")</code> — сохранить и опубликовать версию.</li>
+                        </ul>
+                        <p>Полезно смотреть историю версий:</p>
+                        <pre><code>for revision in chart.get_revisions():
+    print(revision.rev_id, revision.created_at)</code></pre>
+                        <p>Для дашборда правило то же: обновлять существующий объект, а не создавать новый. При изменении структуры вкладок используйте <code>dashboard.update</code> и методы <code>add_tab</code> / <code>add_chart</code> / <code>remove_item</code>.</p>
+                        <div class="callout"><strong>Правило:</strong> успешный API-вызов подтверждает сохранение, но не корректную отрисовку. После каждого значимого изменения перечитывайте объект и проверяйте его в UI.</div>
+                        <div class="checkpoint"><strong>Проверка:</strong> изменение кода в репозитории приводит к обновлению того же чарта; его ID не меняется; история версий доступна.</div>
+                    </div>
+                </details>
+
+                <a class="to-top" href="#toc">↑ к оглавлению</a>
+            </div>
+        </details>
+
+        <details class="stage" id="stage-4" data-stage="4">
+            <summary>
+                <span class="stage-num">4</span>
+                <span class="stage-main">
+                    <span class="stage-title">Дашборд</span>
+                    <span class="stage-subtitle">Вкладки, сетка на 36 колонок, чарты, тексты и источники</span>
+                </span>
+                <span class="stage-progress" data-stage-progress>0 / 4</span>
+            </summary>
+            <div class="stage-body">
+                <p class="stage-goal"><strong>Цель этапа:</strong> собрать дашборд, в котором графики объединены в понятный сценарий по энергетике Германии, а не просто выложены сеткой.</p>
+                <p class="note">Фрагменты кода в шагах 4.2–4.4 — части одного скрипта. Вызовы <code>client</code> должны находиться внутри <code>with DataLensClientYC() as client:</code>; в примерах контекст может быть сокращён для читаемости.</p>
+
+                <details class="step" id="step-4-1" data-status="pending">
+                    <summary>
+                        <span class="step-num">4.1</span>
+                        <span class="step-title">Архитектура дашборда и вкладки</span>
+                        <span class="badge pending">ожидает</span>
+                    </summary>
+                    <div class="step-body">
+                        <p class="step-lead">Дашборд — это набор вкладок. На каждой вкладке есть элементы <code>items</code> (чарты, заголовки, текст, изображения, селекторы) и <code>layout</code> на сетке из 36 колонок. Чарты не принадлежат дашборду: виджет хранит ссылку на чарт по ID.</p>
+                        <p>Предлагаемая структура:</p>
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr><th>Вкладка</th><th>Содержимое</th><th>Зачем</th></tr></thead>
+                                <tbody>
+                                    <tr><td><strong>Обзор</strong></td><td>Заголовок, краткий вывод, KPI-строка, <code>mix</code> и <code>capacity</code></td><td>Главный экран: что происходит с генерацией и мощностями.</td></tr>
+                                    <tr><td><strong>Цены</strong></td><td><code>prices_household</code> и <code>prices_wholesale</code>, пояснение про 2027 форвард</td><td>Показать разницу розничных и оптовых цен и разные единицы.</td></tr>
+                                    <tr><td><strong>Климат и спрос</strong></td><td><code>climate</code> и <code>demand</code></td><td>Долгосрочный контекст: цели, прогноз, диапазон спроса.</td></tr>
+                                    <tr><td><strong>Методика</strong></td><td>Текст с датой среза, источниками и ограничениями</td><td>Сделать дашборд проверяемым и объяснимым.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p>Основные строительные блоки SDK:</p>
+                        <ul>
+                            <li><code>DashboardTab</code> — вкладка; создаётся отдельно, затем добавляется в дашборд.</li>
+                            <li><code>add_title</code>, <code>add_text</code> — заголовки и Markdown-текст.</li>
+                            <li><code>add_chart</code> — виджет с чартом; передаём объект чарта или его ID.</li>
+                            <li><code>Layout.row</code>, <code>Layout.grid</code>, <code>Layout.stack</code> — расстановка элементов по сетке.</li>
+                        </ul>
+                        <p>У каждого элемента должен быть осмысленный <code>item_id</code>: <code>mix_chart</code>, <code>capacity_chart</code>, <code>overview_lead</code>. Это не косметика: по нему работают изменения, связи и проверки.</p>
+                        <div class="callout"><strong>Не дублируйте заголовки:</strong> в коде чарта уже есть <code>title</code> внутри <code>prepare</code>. При этом SDK по умолчанию подставляет в заголовок виджета имя чарта, а он у нас с префиксом «Энергетика ·». На первом проходе оставляем заголовок внутри чарта и передаём <code>show_title=False</code> в <code>add_chart</code>. Альтернатива — убрать <code>title</code> из <code>prepare</code> и задать человекочитаемый заголовок виджета через <code>title=</code>.</div>
+                        <div class="checkpoint"><strong>Проверка:</strong> есть список вкладок с элементами и понимание, какие чарты на них используются.</div>
+                    </div>
+                </details>
+
+                <details class="step" id="step-4-2" data-status="pending">
+                    <summary>
+                        <span class="step-num">4.2</span>
+                        <span class="step-title">Сборка вкладок в коде</span>
+                        <span class="badge pending">ожидает</span>
+                    </summary>
+                    <div class="step-body">
+                        <p class="step-lead">Сначала собираем вкладки как объекты в Python, проверяем сетку локально и только потом отправляем в API. Так проще исправлять компоновку.</p>
+                        <p>Фрагмент <code>scripts/build_dashboard.py</code>:</p>
+                        <pre><code>import json
+from pathlib import Path
+
+from datalens_sdk import DashboardTab, DataLensClientYC, EntryLocation
+
+ROOT = Path(__file__).resolve().parents[1]
+IDS = json.loads((ROOT / "config/ids.json").read_text(encoding="utf-8"))
+WORKBOOK_ID = IDS["workbook_id"]
+
+with DataLensClientYC() as client:
+    charts = {
+        key: client.get.editor_chart(
+            by_id=chart_id,
+            workbook_id=WORKBOOK_ID,
+        )
+        for key, chart_id in IDS["charts"].items()
+    }
+
+    overview = (
+        DashboardTab("Обзор", tab_id="overview")
+        .add_title("Энергетика Германии — 2026", item_id="overview_title")
+        .add_text(
+            "**Коротко:** 509,8 ТВт·ч генерации, доля ВИЭ 57,2 %, "
+            "средняя розничная цена 37,3 ц/кВт·ч, выбросы 648,9 млн т CO₂-экв.",
+            item_id="overview_lead",
+            size=(36, 4),
+        )
+        .add_chart(charts["mix"], item_id="mix_chart", size=(18, 12), show_title=False)
+        .add_chart(charts["capacity"], item_id="capacity_chart", size=(18, 12), show_title=False)
+    )
+
+    prices = (
+        DashboardTab("Цены", tab_id="prices")
+        .add_text("2027 год — форвардная оценка на сентябрь 2026.", item_id="prices_note", size=(36, 4))
+        .add_chart(charts["prices_household"], item_id="prices_household_chart", size=(18, 12), show_title=False)
+        .add_chart(charts["prices_wholesale"], item_id="prices_wholesale_chart", size=(18, 12), show_title=False)
+    )
+
+    climate_demand = (
+        DashboardTab("Климат и спрос", tab_id="climate_demand")
+        .add_chart(charts["climate"], item_id="climate_chart", size=(18, 12), show_title=False)
+        .add_chart(charts["demand"], item_id="demand_chart", size=(18, 12), show_title=False)
+    )
+
+    methodology = (
+        DashboardTab("Методика", tab_id="methodology")
+        .add_title("Как читать дашборд", item_id="methodology_title")
+        .add_text(
+            "Данные: Destatis, BDEW, Umweltbundesamt, BNetzA, Eurostat. "
+            "Срез: 21.12.2026. Прогнозные значения не являются фактом.",
+            item_id="methodology_text",
+            size=(36, 8),
+        )
+    )</code></pre>
+                        <p>Вкладки пока не отправлены в DataLens — это только локальные объекты. Проверить расположение можно так:</p>
+                        <pre><code>print(overview.preview_layout())</code></pre>
+                        <p>Если нужно изменить расположение уже после сборки, используйте <code>overview.apply_layout(Layout.row(...))</code> или явные координаты через <code>at=</code>. Сетка — 36 колонок; высота не ограничена.</p>
+                        <div class="checkpoint"><strong>Проверка:</strong> все четыре вкладки собираются без ошибок, <code>preview_layout</code> показывает ожидаемые позиции, элементы не перекрываются.</div>
+                    </div>
+                </details>
+
+                <details class="step" id="step-4-3" data-status="pending">
+                    <summary>
+                        <span class="step-num">4.3</span>
+                        <span class="step-title">Создать дашборд в DataLens</span>
+                        <span class="badge pending">ожидает</span>
+                    </summary>
+                    <div class="step-body">
+                        <p class="step-lead">Когда вкладки собраны, создаём дашборд и добавляем их. В создании должен быть хотя бы один таб — пустой дашборд SDK не отправит.</p>
+                        <pre><code>dashboard = (
+    client.create.dashboard(
+        name="Энергетика Германии 2026 — дашборд",
+        location=EntryLocation.workbook(WORKBOOK_ID),
+    )
+    .add_tab(overview)
+    .add_tab(prices)
+    .add_tab(climate_demand)
+    .add_tab(methodology)
+    .build()
+)
+
+IDS["dashboard_id"] = dashboard.id
+(ROOT / "config/ids.json").write_text(
+    json.dumps(IDS, ensure_ascii=False, indent=2),
+    encoding="utf-8",
+)
+
+print(dashboard.id)</code></pre>
+                        <p>Ссылка на дашборд: <code>https://datalens.ru/&lt;dashboardId&gt;</code>. Если дашборд уже создан, не вызывайте <code>create</code> повторно: получите его по ID и используйте <code>dashboard.update</code>.</p>
+                        <p>Типичные проблемы:</p>
+                        <ul>
+                            <li><code>DataLensValidationError</code> об отсутствии вкладки — проверьте, что хотя бы один <code>add_tab</code> вызван до <code>build()</code>.</li>
+                            <li>Чарт не находится — проверьте ID в <code>config/ids.json</code> и <code>workbook_id</code> при <code>get.editor_chart</code>.</li>
+                            <li>Воркбук недоступен — проверьте права и Organization ID.</li>
+                        </ul>
+                        <div class="checkpoint"><strong>Проверка:</strong> дашборд открывается по ссылке, на нём видны четыре вкладки, ID сохранён.</div>
+                    </div>
+                </details>
+
+                <details class="step" id="step-4-4" data-status="pending">
+                    <summary>
+                        <span class="step-num">4.4</span>
+                        <span class="step-title">Проверка компоновки и валидация</span>
+                        <span class="badge pending">ожидает</span>
+                    </summary>
+                    <div class="step-body">
+                        <p class="step-lead">SDK умеет проверять структуру дашборда: перекрытия, ссылки и пустые элементы. Визуальную вёрстку всё равно нужно посмотреть глазами.</p>
+                        <pre><code>dashboard = client.get.dashboard(by_id=dashboard.id)
+issues = dashboard.validate()
+print(issues)
+assert not issues, issues</code></pre>
+                        <p>Проверьте в интерфейсе:</p>
+                        <ul>
+                            <li>все четыре вкладки открываются;</li>
+                            <li>на «Обзоре» нет наложений заголовка, текста и графиков;</li>
+                            <li>на «Ценах» графики не спорят по единицам и расположены рядом;</li>
+                            <li>на «Климате и спросе» нет пустых областей из-за отсутствующих прогнозных точек;</li>
+                            <li>на «Методике» читаются источники и дата среза;</li>
+                            <li>при сужении окна текст не перекрывает чарты.</li>
+                        </ul>
+                        <p>Если сетка «поехала», используйте <code>apply_layout</code>, <code>resize_item</code>, <code>move_item</code> или явные координаты <code>at=(x, y, w, h)</code>. Не пытайтесь править это вручную в DataLens, если воспроизводите сборку кодом: иначе изменения потеряются при следующем запуске.</p>
+                        <div class="checkpoint"><strong>Проверка:</strong> <code>dashboard.validate()</code> возвращает пустой результат; визуальный осмотр не выявил ошибок; структура воспроизводима из кода.</div>
+                    </div>
+                </details>
+
+                <a class="to-top" href="#toc">↑ к оглавлению</a>
+            </div>
+        </details>
+
+        <details class="stage" id="stage-5" data-stage="5">
+            <summary>
+                <span class="stage-num">5</span>
+                <span class="stage-main">
+                    <span class="stage-title">Проверка и публикация</span>
+                    <span class="stage-subtitle">Скриншоты, публикация, README и GitHub Pages</span>
+                </span>
+                <span class="stage-progress" data-stage-progress>0 / 4</span>
+            </summary>
+            <div class="stage-body">
+                <p class="stage-goal"><strong>Цель этапа:</strong> убедиться, что дашборд не просто «сохранился», а действительно работает; оформить проект так, чтобы его можно было показать и повторить.</p>
+
+                <details class="step" id="step-5-1" data-status="pending">
+                    <summary>
+                        <span class="step-num">5.1</span>
+                        <span class="step-title">Проверка в интерфейсе и скриншоты</span>
+                        <span class="badge pending">ожидает</span>
+                    </summary>
+                    <div class="step-body">
+                        <p class="step-lead">После сборки откройте дашборд в браузере. Ошибки рендера и подписей видны только там: API-проверка подтверждает структуру, но не внешний вид.</p>
+                        <p>Что проверить:</p>
+                        <ul>
+                            <li>все шесть чартов отрисовываются, а не показывают заглушку ошибки;</li>
+                            <li>легенды, оси, подписи и единицы понятны;</li>
+                            <li>всплывающие подсказки показывают ожидаемые значения;</li>
+                            <li>вкладки переключаются, пустых вкладок нет;</li>
+                            <li>нет дублирующихся заголовков;</li>
+                            <li>текст «Методики» читается и не содержит секретов.</li>
+                        </ul>
+                        <p>Серверные скриншоты для отчёта или README:</p>
+                        <pre><code>from pathlib import Path
+
+out = Path("out")
+out.mkdir(exist_ok=True)
+
+for key, chart_id in IDS["charts"].items():
+    chart = client.get.editor_chart(by_id=chart_id, workbook_id=WORKBOOK_ID)
+    chart.screenshot().save(out / f"{key}.png")
+
+dashboard = client.get.dashboard(by_id=IDS["dashboard_id"])
+dashboard.screenshot(tab=dashboard.tabs[0].id).save(out / "dashboard-overview.png")</code></pre>
+                        <p>Скриншот дашборда по умолчанию снимает всю вкладку. Для просмотра конкретного состояния можно передать <code>params</code> или <code>state</code>; для первого прохождения достаточно одного снимка.</p>
+                        <div class="callout"><strong>Ограничение:</strong> Yandex Cloud принимает порядка трёх скриншотов в минуту на чарты и трёх на дашборды. При превышении SDK ждёт часть запросов сам; не добавляйте собственный цикл повторов. Если внутри чарта произошла ошибка, запрос скриншота всё равно может вернуть картинку — ошибка будет нарисована прямо на ней.</div>
+                        <div class="checkpoint"><strong>Проверка:</strong> дашборд и все чарты визуально корректны; скриншоты сохранены в <code>out/</code>; ошибок в консоли редактора нет.</div>
+                    </div>
+                </details>
+
+                <details class="step" id="step-5-2" data-status="pending">
+                    <summary>
+                        <span class="step-num">5.2</span>
+                        <span class="step-title">Публикация и доступ</span>
+                        <span class="badge pending">ожидает</span>
+                    </summary>
+                    <div class="step-body">
+                        <p class="step-lead">В DataLens есть две разные вещи: опубликованная версия объекта и доступ к нему. Нужно понимать разницу, чтобы не путать «я вижу черновик» и «дашборд доступен зрителю».</p>
+                        <p>Проверьте, что чарты и дашборд опубликованы. Для чартов при следующем обновлении кода используйте режим <code>.mode("publish")</code>. Текущую сохранённую версию дашборда можно опубликовать так:</p>
+                        <pre><code># Опубликовать текущую сохранённую версию дашборда
+dashboard = client.get.dashboard(by_id=IDS["dashboard_id"])
+dashboard.publish_revision()
+
+# Для Editor-чарта публикуем конкретную ревизию
+chart = client.get.editor_chart(
+    by_id=IDS["charts"]["mix"],
+    workbook_id=WORKBOOK_ID,
+)
+chart.publish_revision(rev_id=chart.rev_id)</code></pre>
+                        <p>В интерфейсе DataLens это соответствует кнопке публикации. Для истории версий и опубликованных ревизий используйте <code>get_revisions()</code>; для повторной публикации уже сохранённой ревизии — <code>publish_revision(rev_id=...)</code>.</p>
+                        <p>Доступ:</p>
+                        <ul>
+                            <li>для себя и коллег — обычные права в воркбуке;</li>
+                            <li>по ссылке — настройки публикации дашборда в DataLens;</li>
+                            <li>встраивание (iframe) — отдельный контур с embedding; в первой версии не обязателен.</li>
+                        </ul>
+                        <p>Если делаете дашборд публичным, откройте ссылку в приватном окне браузера и убедитесь, что всё отображается без вашей сессии.</p>
+                        <div class="callout warn"><strong>Секреты:</strong> публичный доступ к дашборду не имеет отношения к IAM-токену. Никогда не добавляйте токен в текст дашборда, README или GitHub Actions в открытом виде.</div>
+                        <div class="checkpoint"><strong>Проверка:</strong> вы знаете, какая версия опубликована, кто имеет доступ и открывается ли ссылка без вашей авторизации (если это задумано).</div>
+                    </div>
+                </details>
+
+                <details class="step" id="step-5-3" data-status="pending">
+                    <summary>
+                        <span class="step-num">5.3</span>
+                        <span class="step-title">README, конспект и GitHub Pages</span>
+                        <span class="badge pending">ожидает</span>
+                    </summary>
+                    <div class="step-body">
+                        <p class="step-lead">Проект становится учебным артефактом, когда его можно открыть и понять без устных объяснений. README и GitHub Pages закрывают эту часть.</p>
+                        <p>Содержание <code>README.md</code>:</p>
+                        <ul>
+                            <li>цель проекта и схема «GitHub → CSV → DataLens → дашборд»;</li>
+                            <li>структура репозитория;</li>
+                            <li>ID воркбука, датасета, чартов и дашборда;</li>
+                            <li>как установить SDK, настроить токен и запустить скрипты;</li>
+                            <li>как обновить данные и код;</li>
+                            <li>ссылки на дашборд, этот план и скриншоты;</li>
+                            <li>источники данных и дата среза.</li>
+                        </ul>
+                        <p>Чтобы опубликовать этот план в GitHub Pages:</p>
+                        <ol>
+                            <li>Скопируйте файл плана в <code>docs/index.html</code> и сделайте коммит.</li>
+                            <li>В репозитории откройте <strong>Settings → Pages</strong>.</li>
+                            <li>Выберите источник <strong>Deploy from a branch</strong>, ветку <code>main</code> и папку <code>/docs</code>.</li>
+                            <li>Сохраните и дождитесь сборки.</li>
+                            <li>Откройте <code>https://alina-bagaeva.github.io/germany-energy-datalens/</code>.</li>
+                        </ol>
+                        <p>После публикации добавьте ссылку на Pages и на дашборд в README. Если репозиторий приватный, GitHub Pages на бесплатном тарифе недоступен — план останется локальным файлом.</p>
+                        <div class="checkpoint"><strong>Проверка:</strong> README объясняет схему и запуск; Pages открывается; публичные материалы не содержат секретов и личных данных.</div>
+                    </div>
+                </details>
+
+                <details class="step" id="step-5-4" data-status="pending">
+                    <summary>
+                        <span class="step-num">5.4</span>
+                        <span class="step-title">Итоговая приёмка</span>
+                        <span class="badge pending">ожидает</span>
+                    </summary>
+                    <div class="step-body">
+                        <p class="step-lead">Финальный проход: сверить результат с критериями из шага 0.2 и зафиксировать, что осталось на следующую итерацию.</p>
+                        <p>Чек-лист:</p>
+                        <ul>
+                            <li>GitHub-репозиторий существует, структура соответствует плану;</li>
+                            <li>данные выгружены, CSV и код закоммичены;</li>
+                            <li>воркбук и датасет созданы, поля и типы проверены;</li>
+                            <li>шесть Editor-чартов созданы, код вкладок сохранён и читается;</li>
+                            <li>дашборд собирается из вкладок «Обзор», «Цены», «Климат и спрос», «Методика»;</li>
+                            <li><code>dashboard.validate()</code> не возвращает проблем;</li>
+                            <li>скриншоты сделаны, публикация и доступ проверены;</li>
+                            <li>README и GitHub Pages описывают процесс;</li>
+                            <li>токены и секреты отсутствуют в репозитории и в текстах.</li>
+                        </ul>
+                        <p><strong>Что дальше:</strong> добавить селекторы по году/сценарию, параметры для чартов, форматирование чисел, при желании полностью автоматизировать загрузку данных через API Connector и ClickHouse/PostgreSQL. Но это уже вторая итерация — после того как базовая цепочка работает.</p>
+                        <div class="checkpoint"><strong>Готово, когда:</strong> другой человек может открыть репозиторий, прочитать README, запустить скрипты со своими доступами и получить тот же дашборд.</div>
+                    </div>
+                </details>
+
+                <a class="to-top" href="#toc">↑ к оглавлению</a>
+            </div>
+        </details>
+    </section>
+
+    <section class="section" id="references" aria-labelledby="references-title">
+        <div class="section-heading">
+            <div>
+                <h2 id="references-title">Полезные ссылки</h2>
+                <p>Официальная документация, SDK и инструменты, на которые опирается план.</p>
+            </div>
+        </div>
+        <div class="references">
+            <a class="reference" href="https://github.com/Alina-Bagaeva" target="_blank" rel="noreferrer">
+                <strong>GitHub-аккаунт</strong>
+                <span>Alina-Bagaeva — место для репозитория проекта.</span>
+            </a>
+            <a class="reference" href="https://yandex.cloud/ru/docs/datalens/operations/api-start" target="_blank" rel="noreferrer">
+                <strong>DataLens Public API</strong>
+                <span>Авторизация IAM-токеном, Organization ID и базовые запросы.</span>
+            </a>
+            <a class="reference" href="https://yandex.cloud/ru/docs/datalens/charts/editor/tabs" target="_blank" rel="noreferrer">
+                <strong>Вкладки Editor</strong>
+                <span>Форматы Meta, Sources, Prepare, Config, Params и Controls.</span>
+            </a>
+            <a class="reference" href="https://yandex.cloud/ru/docs/datalens/charts/editor/widgets/gravity-ui" target="_blank" rel="noreferrer">
+                <strong>Gravity UI Charts в Editor</strong>
+                <span>Структура визуализации и примеры.</span>
+            </a>
+            <a class="reference" href="https://yandex.cloud/ru/docs/datalens/api-ref/Editor/rpccreateEditorChart-post" target="_blank" rel="noreferrer">
+                <strong>createEditorChart</strong>
+                <span>Создание Editor-чарта через Public API.</span>
+            </a>
+            <a class="reference" href="https://yandex.cloud/ru/docs/datalens/api-ref/Dashboard/rpccreateDashboard-post" target="_blank" rel="noreferrer">
+                <strong>createDashboard</strong>
+                <span>Модель вкладок, items, layout и connections.</span>
+            </a>
+            <a class="reference" href="https://yandex.cloud/ru/docs/datalens/concepts/ai-agents" target="_blank" rel="noreferrer">
+                <strong>AI agents in DataLens</strong>
+                <span>MCP, skills и Python SDK: как автоматизировать объекты.</span>
+            </a>
+            <a class="reference" href="https://pypi.org/project/datalens-sdk/" target="_blank" rel="noreferrer">
+                <strong>datalens-sdk</strong>
+                <span>Официальный Python SDK.</span>
+            </a>
+            <a class="reference" href="https://github.com/datalens-tech/datalens-skills" target="_blank" rel="noreferrer">
+                <strong>datalens-skills</strong>
+                <span>Набор навыков и объектная модель для AI-агентов.</span>
+            </a>
+            <a class="reference" href="https://www.npmjs.com/package/@datalens-tech/mcp" target="_blank" rel="noreferrer">
+                <strong>DataLens MCP</strong>
+                <span>Интерактивный доступ агента к Public API.</span>
+            </a>
+            <a class="reference" href="https://yandex.cloud/ru/docs/datalens/operations/connection/create-file" target="_blank" rel="noreferrer">
+                <strong>Подключение Files</strong>
+                <span>Как загрузить CSV и создать файловое подключение.</span>
+            </a>
+            <a class="reference" href="https://docs.github.com/ru/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" target="_blank" rel="noreferrer">
+                <strong>GitHub Pages</strong>
+                <span>Публикация интерактивного плана из папки docs.</span>
+            </a>
+        </div>
+    </section>
+</main>
+
+<footer class="footer wrap">
+    <div class="footer-row">
+        <span>Учебный проект · GitHub: <a href="https://github.com/Alina-Bagaeva" target="_blank" rel="noreferrer">Alina-Bagaeva</a></span>
+        <span>Данные: открытая статистика по энергетике Германии, срез 21.12.2026</span>
+    </div>
+    <div class="footer-row">
+        <span>Токены и секреты не должны попадать в GitHub и в чат.</span>
+        <span>Обновлено: 24.12.2026</span>
+    </div>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const steps = Array.from(document.querySelectorAll("details.step"));
+    const total = steps.length;
+    const done = steps.filter(function (step) {
+        return step.dataset.status === "done";
+    }).length;
+    const next = steps.find(function (step) {
+        return step.dataset.status !== "done";
+    });
+
+    document.querySelectorAll("[data-progress-done]").forEach(function (node) {
+        node.textContent = String(done);
+    });
+    document.querySelectorAll("[data-progress-total]").forEach(function (node) {
+        node.textContent = String(total);
+    });
+
+    const progressBar = document.querySelector("[data-progress-bar]");
+    if (progressBar) {
+        progressBar.style.width = total ? (done / total * 100).toFixed(1) + "%" : "0%";
+    }
+
+    const progressTrack = document.querySelector(".progress-track");
+    if (progressTrack) {
+        progressTrack.setAttribute("aria-valuenow", String(done));
+        progressTrack.setAttribute("aria-valuemax", String(total));
+    }
+
+    steps.forEach(function (step) {
+        const badge = step.querySelector("summary .badge");
+        if (!badge) {
+            return;
+        }
+        badge.classList.remove("done", "pending", "next");
+        if (step.dataset.status === "done") {
+            badge.textContent = "готово";
+            badge.classList.add("done");
+        } else if (step === next) {
+            badge.textContent = "следующий";
+            badge.classList.add("next");
+        } else {
+            badge.textContent = "ожидает";
+            badge.classList.add("pending");
+        }
+    });
+
+    if (next) {
+        next.classList.add("is-next");
+    }
+
+    const nextLink = document.querySelector("[data-next-step]");
+    if (next && nextLink) {
+        const number = next.querySelector(".step-num");
+        const title = next.querySelector(".step-title");
+        if (number && title) {
+            nextLink.href = "#" + next.id;
+            nextLink.textContent = number.textContent.trim() + " — " + title.textContent.trim();
+        }
+    }
+
+    document.querySelectorAll("details.stage").forEach(function (stage) {
+        const stageSteps = Array.from(stage.querySelectorAll("details.step"));
+        const stageDone = stageSteps.filter(function (step) {
+            return step.dataset.status === "done";
+        }).length;
+        const stageProgress = stage.querySelector("[data-stage-progress]");
+        if (stageProgress) {
+            stageProgress.textContent = stageDone + " / " + stageSteps.length;
+        }
+        const stageKey = stage.id.replace(/^stage-/, "");
+        const tocCount = document.querySelector('.toc-count[data-stage="' + stageKey + '"]');
+        if (tocCount) {
+            tocCount.textContent = stageDone + " / " + stageSteps.length;
+        }
+    });
+
+    document.querySelectorAll(".toc-step-link").forEach(function (link) {
+        const target = document.querySelector(link.getAttribute("href"));
+        if (!target) {
+            return;
+        }
+        const dot = link.querySelector(".toc-dot");
+        if (!dot) {
+            return;
+        }
+        dot.classList.remove("done", "pending", "next");
+        if (target.dataset.status === "done") {
+            dot.classList.add("done");
+        } else if (target.classList.contains("is-next")) {
+            dot.classList.add("next");
+        } else {
+            dot.classList.add("pending");
+        }
+    });
+
+    function openTarget(target) {
+        if (!target) {
+            return;
+        }
+        let node = target;
+        while (node && node !== document.body) {
+            if (node.tagName === "DETAILS") {
+                node.open = true;
+            }
+            node = node.parentElement;
+        }
+        target.classList.add("is-flash");
+        window.setTimeout(function () {
+            target.classList.remove("is-flash");
+        }, 1200);
+        target.scrollIntoView({behavior: "smooth", block: "start"});
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+        link.addEventListener("click", function (event) {
+            const target = document.querySelector(link.getAttribute("href"));
+            if (!target) {
+                return;
+            }
+            if (target.tagName === "DETAILS" || target.closest("details")) {
+                event.preventDefault();
+                openTarget(target);
+            }
+        });
+    });
+
+    function openFromHash() {
+        const id = decodeURIComponent(window.location.hash.slice(1));
+        if (!id) {
+            return;
+        }
+        openTarget(document.getElementById(id));
+    }
+
+    window.addEventListener("hashchange", openFromHash);
+    openFromHash();
+});
+</script>
+</body>
+</html>
