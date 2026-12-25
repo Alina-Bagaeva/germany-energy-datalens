@@ -967,7 +967,7 @@ th {
                 <div class="hero-meta">
                     <a class="pill" href="https://github.com/Alina-Bagaeva" target="_blank" rel="noreferrer">GitHub: Alina-Bagaeva</a>
                     <span class="pill">Данные: срез 21.12.2026</span>
-                    <span class="pill">Обновлено: 24.12.2026</span>
+                    <span class="pill">Обновлено: 25.12.2026</span>
                 </div>
             </div>
             <aside class="progress-card" aria-label="Прогресс выполнения плана">
@@ -1232,11 +1232,25 @@ git push -u origin main</code></pre>
                             <li>Права на создание воркбука, подключения, датасета, чартов и дашборда.</li>
                             <li>IAM-токен: через <code>yc iam create-token</code> или автоматически из CLI <code>yc</code>. Токен живёт 12 часов, поэтому для длительной работы лучше установить <code>yc</code> и авторизоваться в нём.</li>
                         </ol>
+                        <div class="callout"><strong>Кому выдавать права:</strong> API работает от имени того, чей IAM-токен используется. Если это ваш пользователь, отдельно никому ничего выдавать не нужно — достаточно ваших прав администратора DataLens. Если выбран сервисный аккаунт, ему нужна роль <code>datalens.admin</code> (полный доступ) или <code>datalens.creator</code> плюс права на воркбук (<code>datalens.workbooks.editor</code> или <code>datalens.workbooks.admin</code>). Подробнее — <a href="https://yandex.cloud/ru/docs/datalens/security/roles" target="_blank" rel="noreferrer">роли DataLens</a>.</div>
+                        <h4>Как получить IAM-доступ</h4>
+                        <p><strong>Вариант 1 — CLI и вход через браузер.</strong> Подходит, если в окружении можно открыть браузер. Установите CLI:</p>
+                        <pre><code>curl -sSL https://storage.yandexcloud.net/yandexcloud-yc/install.sh | bash</code></pre>
+                        <p>Перезапустите терминал и выполните:</p>
+                        <pre><code>yc version
+yc init --username=&lt;ваш email в Яндекс ID&gt;</code></pre>
+                        <p>CLI откроет браузер для входа и попросит выбрать облако и каталог. После входа:</p>
+                        <pre><code>yc config list
+yc config get organization-id
+yc iam create-token</code></pre>
+                        <p>Последняя команда печатает IAM-токен. Не копируйте его в чат и не коммитьте. Для SDK с установленным <code>yc</code> достаточно обычного <code>DataLensClientYC()</code>: токен будет запрашиваться и обновляться автоматически.</p>
+                        <p>Официальные инструкции: <a href="https://yandex.cloud/ru/docs/cli/operations/install-cli" target="_blank" rel="noreferrer">установка CLI</a> и <a href="https://yandex.cloud/ru/docs/cli/operations/profile/profile-create" target="_blank" rel="noreferrer">создание профиля</a>.</p>
+                        <div class="callout warn"><strong>Если браузера на сервере нет:</strong> интерактивный <code>yc init</code> не сработает. Тогда создайте сервисный аккаунт в IAM, назначьте ему роль <code>datalens.admin</code> и выпустите authorized key (JSON). SDK умеет получать IAM-токены по ключу сервисного аккаунта через <code>YCServiceAccountCredentialsAuthProvider</code>. Ключ храните вне репозитория и не пересылайте в чат.</div>
                         <h4>Рабочее окружение</h4>
                         <pre><code>python3 -m venv .venv
 source .venv/bin/activate
 pip install datalens-sdk</code></pre>
-                        <p>Для проверки синтаксиса JS-кода пригодится Node.js. Для Git — обычный <code>git</code>. Установка GitHub CLI (<code>gh</code>) не обязательна, но упрощает работу с репозиторием.</p>
+                        <p>Для проверки синтаксиса JS-кода пригодится Node.js. Для Git — обычный <code>git</code>. Установка GitHub CLI (<code>gh</code>) не обязательна, но упрощает работу с репозиторием. В текущем окружении Node.js и Git уже установлены; <code>gh</code> отсутствует, но и не требуется, потому что push идёт по SSH.</p>
                         <p>Локальный <code>.env</code>:</p>
                         <pre><code>DATALENS_ORG_ID=...
 DATALENS_IAM_TOKEN=...</code></pre>
@@ -1256,7 +1270,7 @@ client = DataLensClientYC(
     )
 )</code></pre>
                         <p>Если установлен и настроен <code>yc</code>, достаточно <code>DataLensClientYC()</code>: SDK сам получит и обновит IAM-токен.</p>
-                        <div class="callout warn"><strong>Состояние на 24.12.2026:</strong> в рабочей среде уже есть <code>git</code>, Python и Node.js, но нет <code>gh</code>, <code>yc</code> и переменных <code>DATALENS_*</code>. Поэтому шаги 0.3–0.4 требуют настройки доступа пользователем; токен в чат присылать нельзя.</div>
+                        <div class="callout warn"><strong>Состояние на 25.12.2026:</strong> организация и права подтверждены; Organization ID записан в локальный <code>.env</code>; Python SDK установлен; Node.js и Git доступны. Осталось получить IAM-доступ (через <code>yc init</code> или сервисный аккаунт) и проверить его вызовом API. Токен в чат присылать нельзя.</div>
                         <div class="checkpoint"><strong>Проверка:</strong> <code>python -c "import datalens_sdk"</code> проходит без ошибки; токен и Organization ID доступны локально; вы понимаете, кто и где владеет воркбуком.</div>
                     </div>
                 </details>
@@ -2276,7 +2290,7 @@ chart.publish_revision(rev_id=chart.rev_id)</code></pre>
     </div>
     <div class="footer-row">
         <span>Токены и секреты не должны попадать в GitHub и в чат.</span>
-        <span>Обновлено: 24.12.2026</span>
+        <span>Обновлено: 25.12.2026</span>
     </div>
 </footer>
 
