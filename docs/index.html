@@ -213,7 +213,7 @@ a.pill:hover {
 }
 
 .progress-bar {
-    width: 23.1%;
+    width: 26.9%;
     height: 100%;
     border-radius: inherit;
     background: linear-gradient(90deg, #2a9d8f, #f2b44b);
@@ -972,15 +972,15 @@ th {
             </div>
             <aside class="progress-card" aria-label="Прогресс выполнения плана">
                 <div class="progress-top">
-                    <strong><span data-progress-done>6</span> из <span data-progress-total>26</span></strong>
+                    <strong><span data-progress-done>7</span> из <span data-progress-total>26</span></strong>
                     <span>шагов выполнено</span>
                 </div>
-                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="26" aria-valuenow="6" aria-label="Выполнение плана">
-                    <div class="progress-bar" data-progress-bar style="width: 23.1%"></div>
+                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="26" aria-valuenow="7" aria-label="Выполнение плана">
+                    <div class="progress-bar" data-progress-bar style="width: 26.9%"></div>
                 </div>
                 <p class="next-step">
                     Следующий шаг:
-                    <a data-next-step href="#step-1-3">1.3 — Файловое подключение и загрузка CSV</a>
+                    <a data-next-step href="#step-1-4">1.4 — Создать датасет и проверить поля</a>
                 </p>
             </aside>
         </div>
@@ -1030,12 +1030,12 @@ th {
                 <article class="toc-block">
                     <a class="toc-stage-link" href="#stage-1">
                         <span><span class="toc-num">1</span> Воркбук, подключение, датасет</span>
-                        <span class="toc-count" data-stage="1">2 / 5</span>
+                        <span class="toc-count" data-stage="1">3 / 5</span>
                     </a>
                     <ul class="toc-list">
                         <li><a class="toc-step-link" href="#step-1-1"><span class="toc-step-num">1.1</span><i class="toc-dot done"></i><span>Экспорт данных в tidy CSV</span></a></li>
                         <li><a class="toc-step-link" href="#step-1-2"><span class="toc-step-num">1.2</span><i class="toc-dot done"></i><span>Создать воркбук</span></a></li>
-                        <li><a class="toc-step-link" href="#step-1-3"><span class="toc-step-num">1.3</span><i class="toc-dot pending"></i><span>Файловое подключение и загрузка CSV</span></a></li>
+                        <li><a class="toc-step-link" href="#step-1-3"><span class="toc-step-num">1.3</span><i class="toc-dot done"></i><span>Файловое подключение и загрузка CSV</span></a></li>
                         <li><a class="toc-step-link" href="#step-1-4"><span class="toc-step-num">1.4</span><i class="toc-dot pending"></i><span>Создать датасет и проверить поля</span></a></li>
                         <li><a class="toc-step-link" href="#step-1-5"><span class="toc-step-num">1.5</span><i class="toc-dot pending"></i><span>Зафиксировать ID и конфигурацию</span></a></li>
                     </ul>
@@ -1286,7 +1286,7 @@ client = DataLensClientYC(
                     <span class="stage-title">Воркбук, подключение, датасет</span>
                     <span class="stage-subtitle">CSV → файловое подключение → датасет, который читают все чарты</span>
                 </span>
-                <span class="stage-progress" data-stage-progress>2 / 5</span>
+                <span class="stage-progress" data-stage-progress>3 / 5</span>
             </summary>
             <div class="stage-body">
                 <p class="stage-goal"><strong>Цель этапа:</strong> получить в DataLens датасет с предсказуемыми полями. Воркбук создаём раньше датасета, потому что подключение, датасет и чарты будут находиться внутри него.</p>
@@ -1390,11 +1390,11 @@ with DataLensClientYC() as client:
                     </div>
                 </details>
 
-                <details class="step" id="step-1-3" data-status="pending">
+                <details class="step" id="step-1-3" data-status="done">
                     <summary>
                         <span class="step-num">1.3</span>
                         <span class="step-title">Файловое подключение и загрузка CSV</span>
-                        <span class="badge pending">ожидает</span>
+                        <span class="badge done">готово</span>
                     </summary>
                     <div class="step-body">
                         <p class="step-lead">На этом шаге CSV превращается в подключение DataLens. Это единственное место, где файл загружается вручную: в текущей публичной спецификации DataLens API нет метода создания подключения типа Files.</p>
@@ -1410,6 +1410,7 @@ with DataLensClientYC() as client:
                         <p>Скопируйте ID подключения — он пригодится для проверки, но для самих чартов достаточно ID датасета.</p>
                         <div class="callout"><strong>Если нужен полностью API-путь:</strong> в будущем данные можно положить в ClickHouse/PostgreSQL, либо отдавать JSON через GitHub Pages и API Connector. Это отдельная итерация; для первого прохождения Files даёт минимум движущихся частей.</div>
                         <div class="checkpoint"><strong>Проверка:</strong> в предпросмотре подключения видны строки CSV и русские названия серий не превратились в «кракозябры».</div>
+                        <div class="callout"><strong>Выполнено 25.12.2026:</strong> в воркбуке создано файловое подключение <code>germany_energy</code> (type <code>file</code>, ID <code>wgozl37b60i0e</code>). Файл загружен: в предпросмотре видны строки CSV; схема определилась как <code>chart</code>/<code>series</code>/<code>x</code>/<code>unit</code> — string, <code>x_order</code> — integer, <code>value</code> — float.</div>
                     </div>
                 </details>
 
