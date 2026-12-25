@@ -213,7 +213,7 @@ a.pill:hover {
 }
 
 .progress-bar {
-    width: 53.8%;
+    width: 69.2%;
     height: 100%;
     border-radius: inherit;
     background: linear-gradient(90deg, #2a9d8f, #f2b44b);
@@ -972,15 +972,15 @@ th {
             </div>
             <aside class="progress-card" aria-label="Прогресс выполнения плана">
                 <div class="progress-top">
-                    <strong><span data-progress-done>14</span> из <span data-progress-total>26</span></strong>
+                    <strong><span data-progress-done>18</span> из <span data-progress-total>26</span></strong>
                     <span>шагов выполнено</span>
                 </div>
-                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="26" aria-valuenow="14" aria-label="Выполнение плана">
-                    <div class="progress-bar" data-progress-bar style="width: 53.8%"></div>
+                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="26" aria-valuenow="18" aria-label="Выполнение плана">
+                    <div class="progress-bar" data-progress-bar style="width: 69.2%"></div>
                 </div>
                 <p class="next-step">
                     Следующий шаг:
-                    <a data-next-step href="#step-3-1">3.1 — Скрипт синхронизации кода</a>
+                    <a data-next-step href="#step-4-1">4.1 — Архитектура дашборда и вкладки</a>
                 </p>
             </aside>
         </div>
@@ -1058,13 +1058,13 @@ th {
                 <article class="toc-block">
                     <a class="toc-stage-link" href="#stage-3">
                         <span><span class="toc-num">3</span> Загрузка кодов в воркбук</span>
-                        <span class="toc-count" data-stage="3">0 / 4</span>
+                        <span class="toc-count" data-stage="3">4 / 4</span>
                     </a>
                     <ul class="toc-list">
-                        <li><a class="toc-step-link" href="#step-3-1"><span class="toc-step-num">3.1</span><i class="toc-dot pending"></i><span>Скрипт синхронизации кода</span></a></li>
-                        <li><a class="toc-step-link" href="#step-3-2"><span class="toc-step-num">3.2</span><i class="toc-dot pending"></i><span>Первый чарт через API</span></a></li>
-                        <li><a class="toc-step-link" href="#step-3-3"><span class="toc-step-num">3.3</span><i class="toc-dot pending"></i><span>Остальные чарты и их ID</span></a></li>
-                        <li><a class="toc-step-link" href="#step-3-4"><span class="toc-step-num">3.4</span><i class="toc-dot pending"></i><span>Обновление кода и версии</span></a></li>
+                        <li><a class="toc-step-link" href="#step-3-1"><span class="toc-step-num">3.1</span><i class="toc-dot done"></i><span>Скрипт синхронизации кода</span></a></li>
+                        <li><a class="toc-step-link" href="#step-3-2"><span class="toc-step-num">3.2</span><i class="toc-dot done"></i><span>Первый чарт через API</span></a></li>
+                        <li><a class="toc-step-link" href="#step-3-3"><span class="toc-step-num">3.3</span><i class="toc-dot done"></i><span>Остальные чарты и их ID</span></a></li>
+                        <li><a class="toc-step-link" href="#step-3-4"><span class="toc-step-num">3.4</span><i class="toc-dot done"></i><span>Обновление кода и версии</span></a></li>
                     </ul>
                 </article>
 
@@ -1713,16 +1713,16 @@ git push</code></pre>
                     <span class="stage-title">Загрузка кодов в воркбук</span>
                     <span class="stage-subtitle">Python-скрипт превращает файлы вкладок в объекты Editor-чартов</span>
                 </span>
-                <span class="stage-progress" data-stage-progress>0 / 4</span>
+                <span class="stage-progress" data-stage-progress>4 / 4</span>
             </summary>
             <div class="stage-body">
                 <p class="stage-goal"><strong>Цель этапа:</strong> создать в воркбуке шесть Editor-чартов из файлов кода и сохранить их ID. «Загрузка кода» здесь — это не загрузка файла, а запись строк вкладок в объект чарта через API.</p>
 
-                <details class="step" id="step-3-1" data-status="pending">
+                <details class="step" id="step-3-1" data-status="done">
                     <summary>
                         <span class="step-num">3.1</span>
                         <span class="step-title">Скрипт синхронизации кода</span>
-                        <span class="badge pending">ожидает</span>
+                        <span class="badge done">готово</span>
                     </summary>
                     <div class="step-body">
                         <p class="step-lead">Скрипт <code>scripts/build_charts.py</code> читает файлы из <code>datalens/charts</code>, генерирует <code>meta</code> с ID датасета и создаёт или обновляет чарты в воркбуке.</p>
@@ -1741,12 +1741,12 @@ EMPTY = "module.exports = {};\n"
 META = json.dumps({"links": {"energyDataset": DATASET_ID}}, ensure_ascii=False)
 
 CHARTS = {
-    "mix": "Энергетика · Структура генерации",
-    "capacity": "Энергетика · Мощности ВИЭ",
-    "prices_household": "Энергетика · Цены домохозяйств",
-    "prices_wholesale": "Энергетика · Оптовые цены",
-    "climate": "Энергетика · Выбросы",
-    "demand": "Энергетика · Спрос",
+    "mix": "Энергетика — Структура генерации",
+    "capacity": "Энергетика — Мощности ВИЭ",
+    "prices_household": "Энергетика — Цены домохозяйств",
+    "prices_wholesale": "Энергетика — Оптовые цены",
+    "climate": "Энергетика — Выбросы",
+    "demand": "Энергетика — Спрос",
 }
 
 def read_tab(chart_dir: Path, name: str) -> str:
@@ -1815,14 +1815,15 @@ chart = (
 )</code></pre>
                         <div class="callout"><strong>Почему не удалять и не пересоздавать:</strong> у чарта есть стабильный ID. Дашборд ссылается на него. Пересоздание меняет ID и ломает связи и права.</div>
                         <div class="checkpoint"><strong>Проверка:</strong> скрипт запускается, печатает или сохраняет ID чартов, а при повторном запуске не создаёт второй объект с тем же именем.</div>
+                        <div class="callout"><strong>Выполнено 25.12.2026:</strong> <code>scripts/build_charts.py</code> читает вкладки из <code>datalens/charts/</code>, находит существующие чарты по имени и создаёт или обновляет их. Имена объектов DataLens не могут содержать символ <code>·</code>, поэтому в имени используется длинное тире <code>—</code>.</div>
                     </div>
                 </details>
 
-                <details class="step" id="step-3-2" data-status="pending">
+                <details class="step" id="step-3-2" data-status="done">
                     <summary>
                         <span class="step-num">3.2</span>
                         <span class="step-title">Первый чарт через API</span>
-                        <span class="badge pending">ожидает</span>
+                        <span class="badge done">готово</span>
                     </summary>
                     <div class="step-body">
                         <p class="step-lead">Сначала отправляем только <code>mix</code>. Это позволит проверить всю цепочку на одном объекте, прежде чем создавать пять остальных.</p>
@@ -1848,14 +1849,15 @@ print(chart.data["prepare"][:200])</code></pre>
                             <li>Не находится датасет — проверьте <code>meta</code> и алиас <code>energyDataset</code>.</li>
                         </ul>
                         <div class="checkpoint"><strong>Проверка:</strong> чарт открывается, предпросмотр показывает данные, вкладки сохранились. Это самый важный технический тест проекта.</div>
+                        <div class="callout"><strong>Выполнено 25.12.2026:</strong> чарт <code>mix</code> создан через <code>createEditorChart</code>; ID <code>h19t2kcv5b92z</code>. API-скриншот подтвердил отрисовку 100 % stacked-диаграммы.</div>
                     </div>
                 </details>
 
-                <details class="step" id="step-3-3" data-status="pending">
+                <details class="step" id="step-3-3" data-status="done">
                     <summary>
                         <span class="step-num">3.3</span>
                         <span class="step-title">Остальные чарты и их ID</span>
-                        <span class="badge pending">ожидает</span>
+                        <span class="badge done">готово</span>
                     </summary>
                     <div class="step-body">
                         <p class="step-lead">Когда первый чарт работает, создаём остальные из тех же файлов. Имена чартов должны быть стабильными — по ним работает поиск и обновление.</p>
@@ -1867,23 +1869,24 @@ print(chart.data["prepare"][:200])</code></pre>
                         </ol>
                         <p>Ожидаемый список имён:</p>
                         <ul>
-                            <li>Энергетика · Структура генерации</li>
-                            <li>Энергетика · Мощности ВИЭ</li>
-                            <li>Энергетика · Цены домохозяйств</li>
-                            <li>Энергетика · Оптовые цены</li>
-                            <li>Энергетика · Выбросы</li>
-                            <li>Энергетика · Спрос</li>
+                            <li>Энергетика — Структура генерации</li>
+                            <li>Энергетика — Мощности ВИЭ</li>
+                            <li>Энергетика — Цены домохозяйств</li>
+                            <li>Энергетика — Оптовые цены</li>
+                            <li>Энергетика — Выбросы</li>
+                            <li>Энергетика — Спрос</li>
                         </ul>
                         <p>Если у чарта в предпросмотре пустые категории, проверьте, что <code>x</code> в CSV — строка, а не число, и что категориальная ось получает массив строк.</p>
                         <div class="checkpoint"><strong>Проверка:</strong> все шесть чартов созданы, их ID сохранены; ни один не является дублем предыдущего запуска.</div>
+                        <div class="callout"><strong>Выполнено 25.12.2026:</strong> созданы остальные чарты: <code>capacity</code> — <code>7rzjwrigaleip</code>, <code>prices_household</code> — <code>tdl5ifqik586b</code>, <code>prices_wholesale</code> — <code>3nvfsq5j5cm2l</code>, <code>climate</code> — <code>m6eybatu16e04</code>, <code>demand</code> — <code>2muerrhvpvyok</code>. Все ID записаны в <code>config/ids.json</code>, рендер проверен API-скриншотами.</div>
                     </div>
                 </details>
 
-                <details class="step" id="step-3-4" data-status="pending">
+                <details class="step" id="step-3-4" data-status="done">
                     <summary>
                         <span class="step-num">3.4</span>
                         <span class="step-title">Обновление кода и версии</span>
-                        <span class="badge pending">ожидает</span>
+                        <span class="badge done">готово</span>
                     </summary>
                     <div class="step-body">
                         <p class="step-lead">Дальше код чартов будет меняться. Правильный цикл: изменить JS в GitHub → запустить синхронизацию → проверить чарт. ID и ссылки из дашборда при этом сохраняются.</p>
@@ -1898,6 +1901,7 @@ print(chart.data["prepare"][:200])</code></pre>
                         <p>Для дашборда правило то же: обновлять существующий объект, а не создавать новый. При изменении структуры вкладок используйте <code>dashboard.update</code> и методы <code>add_tab</code> / <code>add_chart</code> / <code>remove_item</code>.</p>
                         <div class="callout"><strong>Правило:</strong> успешный API-вызов подтверждает сохранение, но не корректную отрисовку. После каждого значимого изменения перечитывайте объект и проверяйте его в UI.</div>
                         <div class="checkpoint"><strong>Проверка:</strong> изменение кода в репозитории приводит к обновлению того же чарта; его ID не меняется; история версий доступна.</div>
+                        <div class="callout"><strong>Выполнено 25.12.2026:</strong> повторный запуск скрипта обновил чарт <code>mix</code> в режиме <code>save</code>; ID остался <code>h19t2kcv5b92z</code>, дубль не создан.</div>
                     </div>
                 </details>
 
@@ -1946,7 +1950,7 @@ print(chart.data["prepare"][:200])</code></pre>
                             <li><code>Layout.row</code>, <code>Layout.grid</code>, <code>Layout.stack</code> — расстановка элементов по сетке.</li>
                         </ul>
                         <p>У каждого элемента должен быть осмысленный <code>item_id</code>: <code>mix_chart</code>, <code>capacity_chart</code>, <code>overview_lead</code>. Это не косметика: по нему работают изменения, связи и проверки.</p>
-                        <div class="callout"><strong>Не дублируйте заголовки:</strong> в коде чарта уже есть <code>title</code> внутри <code>prepare</code>. При этом SDK по умолчанию подставляет в заголовок виджета имя чарта, а он у нас с префиксом «Энергетика ·». На первом проходе оставляем заголовок внутри чарта и передаём <code>show_title=False</code> в <code>add_chart</code>. Альтернатива — убрать <code>title</code> из <code>prepare</code> и задать человекочитаемый заголовок виджета через <code>title=</code>.</div>
+                        <div class="callout"><strong>Не дублируйте заголовки:</strong> в коде чарта уже есть <code>title</code> внутри <code>prepare</code>. При этом SDK по умолчанию подставляет в заголовок виджета имя чарта, а он у нас с префиксом «Энергетика —». На первом проходе оставляем заголовок внутри чарта и передаём <code>show_title=False</code> в <code>add_chart</code>. Альтернатива — убрать <code>title</code> из <code>prepare</code> и задать человекочитаемый заголовок виджета через <code>title=</code>.</div>
                         <div class="checkpoint"><strong>Проверка:</strong> есть список вкладок с элементами и понимание, какие чарты на них используются.</div>
                     </div>
                 </details>
