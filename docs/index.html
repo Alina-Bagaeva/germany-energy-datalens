@@ -213,7 +213,7 @@ a.pill:hover {
 }
 
 .progress-bar {
-    width: 69.2%;
+    width: 81.5%;
     height: 100%;
     border-radius: inherit;
     background: linear-gradient(90deg, #2a9d8f, #f2b44b);
@@ -972,15 +972,15 @@ th {
             </div>
             <aside class="progress-card" aria-label="Прогресс выполнения плана">
                 <div class="progress-top">
-                    <strong><span data-progress-done>18</span> из <span data-progress-total>26</span></strong>
+                    <strong><span data-progress-done>22</span> из <span data-progress-total>27</span></strong>
                     <span>шагов выполнено</span>
                 </div>
-                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="26" aria-valuenow="18" aria-label="Выполнение плана">
-                    <div class="progress-bar" data-progress-bar style="width: 69.2%"></div>
+                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="27" aria-valuenow="22" aria-label="Выполнение плана">
+                    <div class="progress-bar" data-progress-bar style="width: 81.5%"></div>
                 </div>
                 <p class="next-step">
                     Следующий шаг:
-                    <a data-next-step href="#step-4-1">4.1 — Архитектура дашборда и вкладки</a>
+                    <a data-next-step href="#step-4-5">4.5 — Дизайн и оформление</a>
                 </p>
             </aside>
         </div>
@@ -1071,13 +1071,14 @@ th {
                 <article class="toc-block">
                     <a class="toc-stage-link" href="#stage-4">
                         <span><span class="toc-num">4</span> Дашборд</span>
-                        <span class="toc-count" data-stage="4">0 / 4</span>
+                        <span class="toc-count" data-stage="4">4 / 5</span>
                     </a>
                     <ul class="toc-list">
-                        <li><a class="toc-step-link" href="#step-4-1"><span class="toc-step-num">4.1</span><i class="toc-dot pending"></i><span>Архитектура дашборда и вкладки</span></a></li>
-                        <li><a class="toc-step-link" href="#step-4-2"><span class="toc-step-num">4.2</span><i class="toc-dot pending"></i><span>Сборка вкладок в коде</span></a></li>
-                        <li><a class="toc-step-link" href="#step-4-3"><span class="toc-step-num">4.3</span><i class="toc-dot pending"></i><span>Создать дашборд в DataLens</span></a></li>
-                        <li><a class="toc-step-link" href="#step-4-4"><span class="toc-step-num">4.4</span><i class="toc-dot pending"></i><span>Проверка компоновки и валидация</span></a></li>
+                        <li><a class="toc-step-link" href="#step-4-1"><span class="toc-step-num">4.1</span><i class="toc-dot done"></i><span>Архитектура дашборда и вкладки</span></a></li>
+                        <li><a class="toc-step-link" href="#step-4-2"><span class="toc-step-num">4.2</span><i class="toc-dot done"></i><span>Сборка вкладок в коде</span></a></li>
+                        <li><a class="toc-step-link" href="#step-4-3"><span class="toc-step-num">4.3</span><i class="toc-dot done"></i><span>Создать дашборд в DataLens</span></a></li>
+                        <li><a class="toc-step-link" href="#step-4-4"><span class="toc-step-num">4.4</span><i class="toc-dot done"></i><span>Проверка компоновки и валидация</span></a></li>
+                        <li><a class="toc-step-link" href="#step-4-5"><span class="toc-step-num">4.5</span><i class="toc-dot pending"></i><span>Дизайн и оформление</span></a></li>
                     </ul>
                 </article>
 
@@ -1916,17 +1917,17 @@ print(chart.data["prepare"][:200])</code></pre>
                     <span class="stage-title">Дашборд</span>
                     <span class="stage-subtitle">Вкладки, сетка на 36 колонок, чарты, тексты и источники</span>
                 </span>
-                <span class="stage-progress" data-stage-progress>0 / 4</span>
+                <span class="stage-progress" data-stage-progress>4 / 5</span>
             </summary>
             <div class="stage-body">
                 <p class="stage-goal"><strong>Цель этапа:</strong> собрать дашборд, в котором графики объединены в понятный сценарий по энергетике Германии, а не просто выложены сеткой.</p>
                 <p class="note">Фрагменты кода в шагах 4.2–4.4 — части одного скрипта. Вызовы <code>client</code> должны находиться внутри <code>with DataLensClientYC() as client:</code>; в примерах контекст может быть сокращён для читаемости.</p>
 
-                <details class="step" id="step-4-1" data-status="pending">
+                <details class="step" id="step-4-1" data-status="done">
                     <summary>
                         <span class="step-num">4.1</span>
                         <span class="step-title">Архитектура дашборда и вкладки</span>
-                        <span class="badge pending">ожидает</span>
+                        <span class="badge done">готово</span>
                     </summary>
                     <div class="step-body">
                         <p class="step-lead">Дашборд — это набор вкладок. На каждой вкладке есть элементы <code>items</code> (чарты, заголовки, текст, изображения, селекторы) и <code>layout</code> на сетке из 36 колонок. Чарты не принадлежат дашборду: виджет хранит ссылку на чарт по ID.</p>
@@ -1955,11 +1956,11 @@ print(chart.data["prepare"][:200])</code></pre>
                     </div>
                 </details>
 
-                <details class="step" id="step-4-2" data-status="pending">
+                <details class="step" id="step-4-2" data-status="done">
                     <summary>
                         <span class="step-num">4.2</span>
                         <span class="step-title">Сборка вкладок в коде</span>
-                        <span class="badge pending">ожидает</span>
+                        <span class="badge done">готово</span>
                     </summary>
                     <div class="step-body">
                         <p class="step-lead">Сначала собираем вкладки как объекты в Python, проверяем сетку локально и только потом отправляем в API. Так проще исправлять компоновку.</p>
@@ -2022,14 +2023,15 @@ with DataLensClientYC() as client:
                         <pre><code>print(overview.preview_layout())</code></pre>
                         <p>Если нужно изменить расположение уже после сборки, используйте <code>overview.apply_layout(Layout.row(...))</code> или явные координаты через <code>at=</code>. Сетка — 36 колонок; высота не ограничена.</p>
                         <div class="checkpoint"><strong>Проверка:</strong> все четыре вкладки собираются без ошибок, <code>preview_layout</code> показывает ожидаемые позиции, элементы не перекрываются.</div>
+                        <div class="callout"><strong>Выполнено 25.12.2026:</strong> добавлен <code>scripts/build_dashboard.py</code>; он собирает вкладки «Обзор», «Цены», «Климат и спрос», «Методика» из шести чартов.</div>
                     </div>
                 </details>
 
-                <details class="step" id="step-4-3" data-status="pending">
+                <details class="step" id="step-4-3" data-status="done">
                     <summary>
                         <span class="step-num">4.3</span>
                         <span class="step-title">Создать дашборд в DataLens</span>
-                        <span class="badge pending">ожидает</span>
+                        <span class="badge done">готово</span>
                     </summary>
                     <div class="step-body">
                         <p class="step-lead">Когда вкладки собраны, создаём дашборд и добавляем их. В создании должен быть хотя бы один таб — пустой дашборд SDK не отправит.</p>
@@ -2060,14 +2062,15 @@ print(dashboard.id)</code></pre>
                             <li>Воркбук недоступен — проверьте права и Organization ID.</li>
                         </ul>
                         <div class="checkpoint"><strong>Проверка:</strong> дашборд открывается по ссылке, на нём видны четыре вкладки, ID сохранён.</div>
+                        <div class="callout"><strong>Выполнено 25.12.2026:</strong> дашборд создан: ID <code>k4c03f2yocs02</code>, 4 вкладки; ссылка <code>https://datalens.ru/k4c03f2yocs02</code>.</div>
                     </div>
                 </details>
 
-                <details class="step" id="step-4-4" data-status="pending">
+                <details class="step" id="step-4-4" data-status="done">
                     <summary>
                         <span class="step-num">4.4</span>
                         <span class="step-title">Проверка компоновки и валидация</span>
-                        <span class="badge pending">ожидает</span>
+                        <span class="badge done">готово</span>
                     </summary>
                     <div class="step-body">
                         <p class="step-lead">SDK умеет проверять структуру дашборда: перекрытия, ссылки и пустые элементы. Визуальную вёрстку всё равно нужно посмотреть глазами.</p>
@@ -2085,7 +2088,26 @@ assert not issues, issues</code></pre>
                             <li>при сужении окна текст не перекрывает чарты.</li>
                         </ul>
                         <p>Если сетка «поехала», используйте <code>apply_layout</code>, <code>resize_item</code>, <code>move_item</code> или явные координаты <code>at=(x, y, w, h)</code>. Не пытайтесь править это вручную в DataLens, если воспроизводите сборку кодом: иначе изменения потеряются при следующем запуске.</p>
-                        <div class="checkpoint"><strong>Проверка:</strong> <code>dashboard.validate()</code> возвращает пустой результат; визуальный осмотр не выявил ошибок; структура воспроизводима из кода.</div>
+                                        <details class="step" id="step-4-5" data-status="pending">
+                    <summary>
+                        <span class="step-num">4.5</span>
+                        <span class="step-title">Дизайн и оформление</span>
+                        <span class="badge pending">ожидает</span>
+                    </summary>
+                    <div class="step-body">
+                        <p class="step-lead">Базовая структура дашборда уже работает. На этом шаге меняем только визуальный слой: иерархию, цвет, типографику, карточки и читаемость. Данные и связи не трогаем.</p>
+                        <p>Направления дизайна:</p>
+                        <ul>
+                            <li><strong>Палитра:</strong> повторить палитру справки — navy <code>#0B2545</code>, teal <code>#1B7F79</code>, amber <code>#D98E04</code>, светлые фоны и серые текстовые акценты.</li>
+                            <li><strong>Иерархия:</strong> один главный заголовок на вкладку, KPI-строка, затем графики; не дублировать название дашборда и название виджета.</li>
+                            <li><strong>Карточки и сетка:</strong> одинаковые радиусы, отступы и фон; проверить, что два графика по 18 колонок читаются как одна строка.</li>
+                            <li><strong>Чарты:</strong> единые цвета серий, аккуратные легенды, подписи осей и при необходимости data labels; для оптовых цен визуально отделить прогнозный 2027 год.</li>
+                            <li><strong>Тексты:</strong> сократить вводные абзацы, сохранить ключевые KPI, пояснения по единицам и ссылки на источники.</li>
+                            <li><strong>Адаптивность:</strong> проверить широкий экран и сужение окна; текст не должен перекрывать чарты, подписи — обрезаться.</li>
+                        </ul>
+                        <p>Технически изменения чартов вносятся в <code>prepare.js</code> и применяются через <code>build_charts.py</code>. Дашборд изменяется через <code>dashboard.update</code> и layout-методы, без пересоздания и смены ID.</p>
+                        <div class="callout warn"><strong>Что не менять:</strong> ID воркбука, датасета, чартов и дашборда; структуру полей датасета; смысл единиц и прогнозных оговорок.</div>
+                        <div class="checkpoint"><strong>Проверка:</strong> дизайн согласован по цвету и типографике, нет дублей заголовков и перекрытий; скриншоты обновлены; <code>dashboard.validate()</code> возвращает пустой список.</div>
                     </div>
                 </details>
 
