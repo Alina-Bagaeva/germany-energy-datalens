@@ -2,6 +2,13 @@
   "workbook_id": "uemvzkn6w7j4c",
   "dataset_id": "bv3er04k9qgat",
   "connection_id": "wgozl37b60i0e",
-  "charts": {},
+  "charts": {
+    "mix": "h19t2kcv5b92z",
+    "capacity": "7rzjwrigaleip",
+    "prices_household": "tdl5ifqik586b",
+    "prices_wholesale": "3nvfsq5j5cm2l",
+    "climate": "m6eybatu16e04",
+    "demand": "2muerrhvpvyok"
+  },
   "dashboard_id": null
 }
