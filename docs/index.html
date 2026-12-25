@@ -213,7 +213,7 @@ a.pill:hover {
 }
 
 .progress-bar {
-    width: 19.2%;
+    width: 23.1%;
     height: 100%;
     border-radius: inherit;
     background: linear-gradient(90deg, #2a9d8f, #f2b44b);
@@ -972,15 +972,15 @@ th {
             </div>
             <aside class="progress-card" aria-label="Прогресс выполнения плана">
                 <div class="progress-top">
-                    <strong><span data-progress-done>5</span> из <span data-progress-total>26</span></strong>
+                    <strong><span data-progress-done>6</span> из <span data-progress-total>26</span></strong>
                     <span>шагов выполнено</span>
                 </div>
-                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="26" aria-valuenow="5" aria-label="Выполнение плана">
-                    <div class="progress-bar" data-progress-bar style="width: 19.2%"></div>
+                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="26" aria-valuenow="6" aria-label="Выполнение плана">
+                    <div class="progress-bar" data-progress-bar style="width: 23.1%"></div>
                 </div>
                 <p class="next-step">
                     Следующий шаг:
-                    <a data-next-step href="#step-1-2">1.2 — Создать воркбук</a>
+                    <a data-next-step href="#step-1-3">1.3 — Файловое подключение и загрузка CSV</a>
                 </p>
             </aside>
         </div>
@@ -1030,11 +1030,11 @@ th {
                 <article class="toc-block">
                     <a class="toc-stage-link" href="#stage-1">
                         <span><span class="toc-num">1</span> Воркбук, подключение, датасет</span>
-                        <span class="toc-count" data-stage="1">1 / 5</span>
+                        <span class="toc-count" data-stage="1">2 / 5</span>
                     </a>
                     <ul class="toc-list">
                         <li><a class="toc-step-link" href="#step-1-1"><span class="toc-step-num">1.1</span><i class="toc-dot done"></i><span>Экспорт данных в tidy CSV</span></a></li>
-                        <li><a class="toc-step-link" href="#step-1-2"><span class="toc-step-num">1.2</span><i class="toc-dot pending"></i><span>Создать воркбук</span></a></li>
+                        <li><a class="toc-step-link" href="#step-1-2"><span class="toc-step-num">1.2</span><i class="toc-dot done"></i><span>Создать воркбук</span></a></li>
                         <li><a class="toc-step-link" href="#step-1-3"><span class="toc-step-num">1.3</span><i class="toc-dot pending"></i><span>Файловое подключение и загрузка CSV</span></a></li>
                         <li><a class="toc-step-link" href="#step-1-4"><span class="toc-step-num">1.4</span><i class="toc-dot pending"></i><span>Создать датасет и проверить поля</span></a></li>
                         <li><a class="toc-step-link" href="#step-1-5"><span class="toc-step-num">1.5</span><i class="toc-dot pending"></i><span>Зафиксировать ID и конфигурацию</span></a></li>
@@ -1286,7 +1286,7 @@ client = DataLensClientYC(
                     <span class="stage-title">Воркбук, подключение, датасет</span>
                     <span class="stage-subtitle">CSV → файловое подключение → датасет, который читают все чарты</span>
                 </span>
-                <span class="stage-progress" data-stage-progress>1 / 5</span>
+                <span class="stage-progress" data-stage-progress>2 / 5</span>
             </summary>
             <div class="stage-body">
                 <p class="stage-goal"><strong>Цель этапа:</strong> получить в DataLens датасет с предсказуемыми полями. Воркбук создаём раньше датасета, потому что подключение, датасет и чарты будут находиться внутри него.</p>
@@ -1359,11 +1359,11 @@ with open("data/germany_energy.csv", "w", encoding="utf-8", newline="") as file:
                     </div>
                 </details>
 
-                <details class="step" id="step-1-2" data-status="pending">
+                <details class="step" id="step-1-2" data-status="done">
                     <summary>
                         <span class="step-num">1.2</span>
                         <span class="step-title">Создать воркбук</span>
-                        <span class="badge pending">ожидает</span>
+                        <span class="badge done">готово</span>
                     </summary>
                     <div class="step-body">
                         <p class="step-lead">Воркбук — контейнер DataLens. В нём лежат подключения, датасеты, чарты и дашборды. Его ID понадобится SDK почти для каждого следующего шага.</p>
@@ -1386,6 +1386,7 @@ with DataLensClientYC() as client:
                         <p>После создания откройте воркбук в UI и запомните ссылку вида <code>https://datalens.ru/workbooks/&lt;workbookId&gt;</code>.</p>
                         <div class="callout"><strong>Зачем это раньше датасета:</strong> подключение и датасет будут созданы внутри воркбука. Если сначала создать их в корне коллекции, потом всё равно придётся переносить или связывать объекты.</div>
                         <div class="checkpoint"><strong>Проверка:</strong> воркбук виден в DataLens, вы можете открыть его и скопировать ID.</div>
+                        <div class="callout"><strong>Выполнено 25.12.2026:</strong> воркбук «Энергетика Германии 2026» создан через SDK в корне (<code>collection=None</code>, <code>collection_id=None</code>). ID <code>uemvzkn6w7j4c</code> записан в <code>config/ids.json</code>.</div>
                     </div>
                 </details>
 
