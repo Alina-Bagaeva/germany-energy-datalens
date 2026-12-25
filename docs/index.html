@@ -213,7 +213,7 @@ a.pill:hover {
 }
 
 .progress-bar {
-    width: 11.5%;
+    width: 19.2%;
     height: 100%;
     border-radius: inherit;
     background: linear-gradient(90deg, #2a9d8f, #f2b44b);
@@ -972,15 +972,15 @@ th {
             </div>
             <aside class="progress-card" aria-label="Прогресс выполнения плана">
                 <div class="progress-top">
-                    <strong><span data-progress-done>3</span> из <span data-progress-total>26</span></strong>
+                    <strong><span data-progress-done>5</span> из <span data-progress-total>26</span></strong>
                     <span>шагов выполнено</span>
                 </div>
-                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="26" aria-valuenow="3" aria-label="Выполнение плана">
-                    <div class="progress-bar" data-progress-bar style="width: 11.5%"></div>
+                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="26" aria-valuenow="5" aria-label="Выполнение плана">
+                    <div class="progress-bar" data-progress-bar style="width: 19.2%"></div>
                 </div>
                 <p class="next-step">
                     Следующий шаг:
-                    <a data-next-step href="#step-0-4">0.4 — Доступ к DataLens и инструменты</a>
+                    <a data-next-step href="#step-1-2">1.2 — Создать воркбук</a>
                 </p>
             </aside>
         </div>
@@ -1017,23 +1017,23 @@ th {
                 <article class="toc-block">
                     <a class="toc-stage-link" href="#stage-0">
                         <span><span class="toc-num">0</span> Подготовка</span>
-                        <span class="toc-count" data-stage="0">3 / 4</span>
+                        <span class="toc-count" data-stage="0">4 / 4</span>
                     </a>
                     <ul class="toc-list">
                         <li><a class="toc-step-link" href="#step-0-1"><span class="toc-step-num">0.1</span><i class="toc-dot done"></i><span>Аудит исходников</span></a></li>
                         <li><a class="toc-step-link" href="#step-0-2"><span class="toc-step-num">0.2</span><i class="toc-dot done"></i><span>Цель, границы и критерии готовности</span></a></li>
                         <li><a class="toc-step-link" href="#step-0-3"><span class="toc-step-num">0.3</span><i class="toc-dot done"></i><span>GitHub-репозиторий и структура</span></a></li>
-                        <li><a class="toc-step-link" href="#step-0-4"><span class="toc-step-num">0.4</span><i class="toc-dot pending"></i><span>Доступ к DataLens и инструменты</span></a></li>
+                        <li><a class="toc-step-link" href="#step-0-4"><span class="toc-step-num">0.4</span><i class="toc-dot done"></i><span>Доступ к DataLens и инструменты</span></a></li>
                     </ul>
                 </article>
 
                 <article class="toc-block">
                     <a class="toc-stage-link" href="#stage-1">
                         <span><span class="toc-num">1</span> Воркбук, подключение, датасет</span>
-                        <span class="toc-count" data-stage="1">0 / 5</span>
+                        <span class="toc-count" data-stage="1">1 / 5</span>
                     </a>
                     <ul class="toc-list">
-                        <li><a class="toc-step-link" href="#step-1-1"><span class="toc-step-num">1.1</span><i class="toc-dot pending"></i><span>Экспорт данных в tidy CSV</span></a></li>
+                        <li><a class="toc-step-link" href="#step-1-1"><span class="toc-step-num">1.1</span><i class="toc-dot done"></i><span>Экспорт данных в tidy CSV</span></a></li>
                         <li><a class="toc-step-link" href="#step-1-2"><span class="toc-step-num">1.2</span><i class="toc-dot pending"></i><span>Создать воркбук</span></a></li>
                         <li><a class="toc-step-link" href="#step-1-3"><span class="toc-step-num">1.3</span><i class="toc-dot pending"></i><span>Файловое подключение и загрузка CSV</span></a></li>
                         <li><a class="toc-step-link" href="#step-1-4"><span class="toc-step-num">1.4</span><i class="toc-dot pending"></i><span>Создать датасет и проверить поля</span></a></li>
@@ -1111,7 +1111,7 @@ th {
                     <span class="stage-title">Подготовка</span>
                     <span class="stage-subtitle">Исходники, GitHub-репозиторий, доступы и рабочее окружение</span>
                 </span>
-                <span class="stage-progress" data-stage-progress>3 / 4</span>
+                <span class="stage-progress" data-stage-progress>4 / 4</span>
             </summary>
             <div class="stage-body">
                 <p class="stage-goal"><strong>Цель этапа:</strong> договориться, что считаем результатом, и подготовить два независимых контура — GitHub для кода и DataLens для визуализации.</p>
@@ -1217,11 +1217,11 @@ git push -u origin main</code></pre>
                     </div>
                 </details>
 
-                <details class="step" id="step-0-4" data-status="pending">
+                <details class="step" id="step-0-4" data-status="done">
                     <summary>
                         <span class="step-num">0.4</span>
                         <span class="step-title">Доступ к DataLens и инструменты</span>
-                        <span class="badge pending">ожидает</span>
+                        <span class="badge done">готово</span>
                     </summary>
                     <div class="step-body">
                         <p class="step-lead">GitHub-аккаунт не заменяет доступ к DataLens. Это две разные системы: GitHub хранит код, а DataLens требует организацию Yandex Cloud, организацию с включённым DataLens и IAM-токен для API.</p>
@@ -1270,7 +1270,7 @@ client = DataLensClientYC(
     )
 )</code></pre>
                         <p>Если установлен и настроен <code>yc</code>, достаточно <code>DataLensClientYC()</code>: SDK сам получит и обновит IAM-токен.</p>
-                        <div class="callout warn"><strong>Состояние на 25.12.2026:</strong> организация и права подтверждены; Organization ID записан в локальный <code>.env</code>; Python SDK установлен; Node.js и Git доступны. Осталось получить IAM-доступ (через <code>yc init</code> или сервисный аккаунт) и проверить его вызовом API. Токен в чат присылать нельзя.</div>
+                        <div class="callout"><strong>Выполнено 25.12.2026:</strong> Organization ID записан в локальный <code>.env</code>; установлены <code>yc</code> 1.58.0 и <code>datalens-sdk</code> 3.4.0; профиль <code>yc</code> создан, IAM-токен выпускается; доступ к DataLens API проверен запросом списка датасетов.</div>
                         <div class="checkpoint"><strong>Проверка:</strong> <code>python -c "import datalens_sdk"</code> проходит без ошибки; токен и Organization ID доступны локально; вы понимаете, кто и где владеет воркбуком.</div>
                     </div>
                 </details>
@@ -1286,16 +1286,16 @@ client = DataLensClientYC(
                     <span class="stage-title">Воркбук, подключение, датасет</span>
                     <span class="stage-subtitle">CSV → файловое подключение → датасет, который читают все чарты</span>
                 </span>
-                <span class="stage-progress" data-stage-progress>0 / 5</span>
+                <span class="stage-progress" data-stage-progress>1 / 5</span>
             </summary>
             <div class="stage-body">
                 <p class="stage-goal"><strong>Цель этапа:</strong> получить в DataLens датасет с предсказуемыми полями. Воркбук создаём раньше датасета, потому что подключение, датасет и чарты будут находиться внутри него.</p>
 
-                <details class="step" id="step-1-1" data-status="pending">
+                <details class="step" id="step-1-1" data-status="done">
                     <summary>
                         <span class="step-num">1.1</span>
                         <span class="step-title">Экспорт данных в tidy CSV</span>
-                        <span class="badge pending">ожидает</span>
+                        <span class="badge done">готово</span>
                     </summary>
                     <div class="step-body">
                         <p class="step-lead">Один датасет — один «длинный» CSV. Отдельная колонка <code>chart</code> позволяет одному набору полей обслуживать все графики, а JS-код на вкладке Sources просто фильтрует нужный сюжет.</p>
@@ -1355,6 +1355,7 @@ with open("data/germany_energy.csv", "w", encoding="utf-8", newline="") as file:
     writer.writerows(rows)</code></pre>
                         <div class="callout"><strong>Почему <code>x</code> — строка:</strong> на одной оси могут быть как годы, так и названия технологий. Числовой порядок храним отдельно в <code>x_order</code>, чтобы не зависеть от алфавитной сортировки.</div>
                         <div class="checkpoint"><strong>Проверка:</strong> <code>data/germany_energy.csv</code> создан, в нём около 60 строк, шесть уникальных значений <code>chart</code>, нет пустых значений в <code>value</code> и <code>x</code>.</div>
+                        <div class="callout"><strong>Выполнено 25.12.2026:</strong> исходный модуль <code>energy_data.py</code> перенесён в репозиторий; скрипт <code>scripts/export_datalens_csv.py</code> создаёт <code>data/germany_energy.csv</code>: 61 строка, 6 групп <code>chart</code>, все проверки пройдены.</div>
                     </div>
                 </details>
 
