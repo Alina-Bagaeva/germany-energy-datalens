@@ -40,18 +40,22 @@ const yLabels = xCategories.map((category) => {
 });
 
 // Цель рисуется широкой полосой на фоне; факт — более узкой поверх неё.
+// Шрифты используют токены Gravity UI и переключаются вместе с темой;
+// факт — первый цвет стандартной палитры графиков DataLens.
+// В контексте Editor переменная палитры не определена, поэтому оставлен
+// fallback #3D97F2 — тот же стандартный синий.
 const seriesSpecs = [
     {
         source: targetSeries,
         name: 'Цель 2030, ГВт',
-        color: '#D98E04',
-        barMaxWidth: 53,
+        color: '#f3b65aff',
+        barMaxWidth: 24,
         borderRadius: 4,
     },
     {
         source: factSeries,
         name: 'Факт 2025, ГВт',
-        color: '#0B2545',
+        color: 'var(--dl-graph-palette-color-1, #3D97F2)',
         barMaxWidth: 16,
         borderRadius: 4,
     },
@@ -70,7 +74,7 @@ module.exports = {
         title: {
             text: headline,
             align: 'left',
-            style: {fontColor: '#0B2545', fontSize: '15px', fontWeight: 600},
+            style: {fontColor: 'var(--g-color-text-primary)', fontSize: '15px', fontWeight: 600},
         },
     },
     series: {
@@ -114,7 +118,7 @@ module.exports = {
             grid: {enabled: false},
             labels: {
                 maxWidth: 160,
-                style: {fontColor: '#0B2545', fontSize: '14px', fontWeight: 600},
+                style: {fontColor: 'var(--g-color-text-primary)', fontSize: '14px', fontWeight: 600},
             },
         },
     ],
