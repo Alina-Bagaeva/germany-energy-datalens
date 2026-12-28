@@ -3,28 +3,20 @@ const Dataset = require('libs/dataset/v2');
 const rows = Dataset.getDatasetRows({datasetName: 'energy'})
     .filter((row) => row.chart === 'capacity');
 
-const seriesOrder = ['2025 (факт)', '2030 (цель)'];
-
-const colors = {
-    '2025 (факт)': '#0B2545',
-    '2030 (цель)': '#D98E04',
-};
+const factSeries = '2025 (факт)';
+const targetSeries = '2030 (цель)';
 
 const orderByX = new Map(rows.map((row) => [row.x, Number(row.x_order)]));
 const xCategories = [...new Set(rows.map((row) => row.x))]
     .sort((left, right) => orderByX.get(left) - orderByX.get(right));
-
-const seriesNames = seriesOrder.filter((name) =>
-    rows.some((row) => row.series === name)
-);
 
 const totalFor = (seriesName) =>
     rows
         .filter((row) => row.series === seriesName)
         .reduce((sum, row) => sum + Number(row.value), 0);
 
-const actualTotal = totalFor('2025 (факт)');
-const targetTotal = totalFor('2030 (цель)');
+const actualTotal = totalFor(factSeries);
+const targetTotal = totalFor(targetSeries);
 const gap = targetTotal - actualTotal;
 
 const num = (value, digits = 1) => {
@@ -36,6 +28,22 @@ const num = (value, digits = 1) => {
 const title = {
     text: `Солнцу и ветру до 2030 года не хватает ${num(gap)} ГВт`,
 };
+
+// Цель рисуется широкой полосой на фоне; факт — более узкой поверх неё.
+const seriesSpecs = [
+    {
+        source: targetSeries,
+        name: 'Цель 2030',
+        color: '#D98E04',
+        barMaxWidth: 80,
+    },
+    {
+        source: factSeries,
+        name: 'Факт 2025',
+        color: '#0B2545',
+        barMaxWidth: 24,
+    },
+];
 
 module.exports = {
     chart: {
@@ -49,33 +57,43 @@ module.exports = {
         justifyContent: 'start',
     },
     series: {
-        data: seriesNames.map((seriesName) => ({
-            type: 'bar-x',
-            name: seriesName,
-            color: colors[seriesName],
-            dataLabels: {enabled: true},
-            data: xCategories.map((x, index) => {
-                const row = rows.find((candidate) =>
-                    candidate.series === seriesName && candidate.x === x
-                );
+        data: seriesSpecs
+            .filter((spec) => rows.some((row) => row.series === spec.source))
+            .map((spec) => ({
+                type: 'bar-y',
+                name: spec.name,
+                color: spec.color,
+                grouping: false,
+                barMaxWidth: spec.barMaxWidth,
+                dataLabels: {enabled: true},
+                data: xCategories.map((x, index) => {
+                    const row = rows.find((candidate) =>
+                        candidate.series === spec.source && candidate.x === x
+                    );
 
-                return row
-                    ? {x: index, y: Number(row.value), label: num(Number(row.value))}
-                    : null;
-            }).filter(Boolean),
-        })),
+                    return row
+                        ? {
+                              x: Number(row.value),
+                              y: index,
+                              label: num(Number(row.value)),
+                          }
+                        : null;
+                }).filter(Boolean),
+            })),
     },
     xAxis: {
-        type: 'category',
-        categories: xCategories,
+        min: 0,
         lineVisible: false,
         grid: {enabled: false},
+        labels: {enabled: false},
     },
     yAxis: [
         {
+            type: 'category',
+            categories: xCategories,
+            order: 'reverse',
             lineVisible: false,
             grid: {enabled: false},
-            labels: {enabled: false},
         },
     ],
 };
