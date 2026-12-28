@@ -25,23 +25,35 @@ const num = (value, digits = 1) => {
     return rounded.toFixed(digits).replace('.', ',').replace(/,0+$/, '');
 };
 
-const title = {
-    text: `Солнцу и ветру до 2030 года не хватает ${num(gap)} ГВт`,
-};
+// В Gravity заголовок чарта центрируется, поэтому заголовок показан
+// как title легенды в верхнем левом углу.
+const headline = `Солнцу и ветру до 2030 года не хватает ${num(gap)} ГВт`;
+
+// SVG-подписи категорий Gravity выравнивает по правому краю. Дополняем
+// короткую подпись неразрывными пробелами, чтобы колонка визуально шла слева.
+// При смене шрифта или текста подписей количество пробелов может измениться.
+const yLabels = xCategories.map((category) => {
+    if (category === 'Солнце') {
+        return `${category}\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0`;
+    }
+    return category;
+});
 
 // Цель рисуется широкой полосой на фоне; факт — более узкой поверх неё.
 const seriesSpecs = [
     {
         source: targetSeries,
-        name: 'Цель 2030',
+        name: 'Цель 2030, ГВт',
         color: '#D98E04',
-        barMaxWidth: 80,
+        barMaxWidth: 53,
+        borderRadius: 4,
     },
     {
         source: factSeries,
-        name: 'Факт 2025',
+        name: 'Факт 2025, ГВт',
         color: '#0B2545',
-        barMaxWidth: 24,
+        barMaxWidth: 16,
+        borderRadius: 4,
     },
 ];
 
@@ -49,12 +61,17 @@ module.exports = {
     chart: {
         margin: {left: 10, right: 10, top: 10, bottom: 10},
     },
-    title,
     legend: {
         enabled: true,
-        position: 'bottom',
+        position: 'top',
+        // justifyContent: 'center' нужен, чтобы align: 'left' сработал.
         align: 'left',
-        justifyContent: 'start',
+        justifyContent: 'center',
+        title: {
+            text: headline,
+            align: 'left',
+            style: {fontColor: '#0B2545', fontSize: '15px', fontWeight: 600},
+        },
     },
     series: {
         data: seriesSpecs
@@ -65,6 +82,7 @@ module.exports = {
                 color: spec.color,
                 grouping: false,
                 barMaxWidth: spec.barMaxWidth,
+                borderRadius: spec.borderRadius,
                 dataLabels: {enabled: true},
                 data: xCategories.map((x, index) => {
                     const row = rows.find((candidate) =>
@@ -90,10 +108,14 @@ module.exports = {
     yAxis: [
         {
             type: 'category',
-            categories: xCategories,
+            categories: yLabels,
             order: 'reverse',
             lineVisible: false,
             grid: {enabled: false},
+            labels: {
+                maxWidth: 160,
+                style: {fontColor: '#0B2545', fontSize: '14px', fontWeight: 600},
+            },
         },
     ],
 };
