@@ -40,10 +40,10 @@ const yLabels = xCategories.map((category) => {
 });
 
 // Цель рисуется широкой полосой на фоне; факт — более узкой поверх неё.
-// Шрифты используют токены Gravity UI и переключаются вместе с темой;
-// факт — первый цвет стандартной палитры графиков DataLens.
-// В контексте Editor переменная палитры не определена, поэтому оставлен
-// fallback #3D97F2 — тот же стандартный синий.
+// Шрифты используют токены Gravity UI и переключаются вместе с темой.
+// Факт — непрозрачный стандартный серый токен Gravity UI. Обычные
+// base-neutral токены полупрозрачные: поверх янтарной цели они дают
+// бежевый оттенок, поэтому выбран непрозрачный серый токен.
 const seriesSpecs = [
     {
         source: targetSeries,
@@ -55,7 +55,7 @@ const seriesSpecs = [
     {
         source: factSeries,
         name: 'Факт 2025, ГВт',
-        color: 'var(--dl-graph-palette-color-1, #3D97F2)',
+        color: 'var(--g-color-base-float-medium)',
         barMaxWidth: 16,
         borderRadius: 4,
     },
